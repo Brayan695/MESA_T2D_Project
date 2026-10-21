@@ -1,0 +1,27 @@
+# Data (never commit raw or controlled-access data)
+data/
+**/data/
+**/meta/
+**/raw/
+**/processed/
+**/iPOP_HMP/
+*.csv
+*.txt
+!**/LICENSE*.txt
+!**/*_LICENSE.txt
+*.rds
+*.RData
+*.xlsx
+*.mzML
+*.raw
+
+# Outputs (regenerate with run_all.R)
+**/results/
+**/results_SNF/
+*.pdf
+*.png
+
+# R / OS clutter
+.Rhistory
+.Rproj.user/
+.DS_Store
