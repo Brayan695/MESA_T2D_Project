@@ -1,0 +1,27 @@
+name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iteration|parent|children|seconds|warnings|error
+rename_with_labels|function|473fb30dc4ad018f
+read_mesa_labels|function|f7478b9261e0e55a
+read_mesa_data|function|add1abffd11acffb
+select_outcomes|function|9c3d726ad54b3380
+exam1_columns|function|b881940c013973c7
+exam6_columns|function|bce17c66304c1c16
+write_outcomes|function|1f9b6b979c239976
+exam5_columns|function|85ecc05cd839bf12
+events_columns|function|eb2f309f3009190b
+process_mesa_exam|function|f2c12e48df7182ad
+events_dd|stem|8383689d36376888|44a6317c638ae27e|2c530c1562a7fbd1|1455867853|./Datasets/SHARe_MesaEventsThruYear2022_DD.xlsx|t20748.8503265334s|s27515b|27515|file|local|vector|||0.11|package 'tibble' was built under R version 4.4.3. package 'readr' was built under R version 4.4.3. package 'readxl' was built under R version 4.4.3. package 'dplyr' was built under R version 4.4.3|
+events_file|stem|25defb5eea60cefc|430b863a2297b29c|2c530c1562a7fbd1|-1501811841|./Datasets/SHARe_MesaEventsThruYear2022_DS.txt|t20748.8267042235s|s1047872b|1047872|file|local|vector|||0||
+exam6_dd|stem|dba8cd260f2a4a0a|04623df590b2a515|2c530c1562a7fbd1|-1339628513|./Datasets/SHARe_MesaExam6Main_DD.xls|t20748.8207646902s|s140800b|140800|file|local|vector|||0||
+exam6_file|stem|4d308ae419ea1202|8676ffc7a8961dd5|2c530c1562a7fbd1|-1976697486|./Datasets/SHARe_MesaExam6Main_DS.txt|t20748.8267484096s|s3721028b|3721028|file|local|vector|||0||
+exam5_dd|stem|53d5873cc56c45d1|ca5f82d9bd77065a|2c530c1562a7fbd1|-2007862552|./Datasets/SHARe_MesaExam5Main_DD.xlsx|t20748.8207271394s|s229245b|229245|file|local|vector|||0||
+exam5_file|stem|8b00181da0ae8540|4f5cfe423b325a54|2c530c1562a7fbd1|-178244868|./Datasets/SHARe_MesaExam5Main_DS.txt|t20748.8267972791s|s24168652b|24168652|file|local|vector|||0||
+exam1_file|stem|c7ec5da9db9b145a|1b2a19c54c3d6127|2c530c1562a7fbd1|1813750132|./Datasets/SHARe_MesaExam1Main_DS.txt|t20748.8268544003s|s26667729b|26667729|file|local|vector|||0||
+exam1_dd|stem|e0202a6cc398487d|b7258c142d5053b1|2c530c1562a7fbd1|-1768996571|./Datasets/SHARe_MesaExam1Main_DD.xlsx|t20748.8206720125s|s84496b|84496|file|local|vector|||0||
+events_outcomes|stem|cc901a04fc3c7600|0b81919f2533ed0e|ed0b4fdbc6e8ede4|1395525720||t20748.9844364451s|s27562b|27562|rds|local|vector|||0.21|One or more parsing issues, call `problems()` on your data frame for details, e.g.:   dat <- vroom(...)   problems(dat)|
+exam6_outcomes|stem|ab653a9c9e0a8c0e|b64d5a2115e29ac2|ef737347a7b31423|891085317||t20748.9844437882s|s55248b|55248|rds|local|vector|||0.6|One or more parsing issues, call `problems()` on your data frame for details, e.g.:   dat <- vroom(...)   problems(dat)|
+exam5_outcomes|stem|f932221895b656e3|50de3f0a63b938e0|d1d941f114399f80|140672966||t20748.9844672487s|s82623b|82623|rds|local|vector|||2|One or more parsing issues, call `problems()` on your data frame for details, e.g.:   dat <- vroom(...)   problems(dat)|
+exam1_outcomes|stem|37b4c769c9f93975|16368942ef3cccd9|760af34fac99604c|-639034598||t20748.9844846969s|s87347b|87347|rds|local|vector|||1.49|One or more parsing issues, call `problems()` on your data frame for details, e.g.:   dat <- vroom(...)   problems(dat)|
+events_csv|stem|522bad63143af86c|dd5d3f5fd7ef7189|f65b989ee5f6990c|1697089947|./Thru_Year_2022_Patient_Outcomes.csv|t20748.9844855275s|s192912b|192912|file|local|vector|||0.05||
+exam6_csv|stem|a6187efd1e8c512e|b5a8d4901db8f31f|bd12b9b9b3c3a532|-1963541780|./Exam_6_Patient_Outcomes.csv|t20748.9844861565s|s167753b|167753|file|local|vector|||0.05||
+exam5_csv|stem|79e7734afe1b55ce|3cc30619af9a8471|bc25d0f607e15a42|-1527669497|./Exam_5_Patient_Outcomes.csv|t20748.9844876934s|s231014b|231014|file|local|vector|||0.04||
+exam1_csv|stem|90eb0bc1449433e5|5b4633f741a81805|428dd9ac25248eff|-1592682805|./Exam_1_Patient_Outcomes.csv|t20748.984488477s|s281307b|281307|file|local|vector|||0.06||
