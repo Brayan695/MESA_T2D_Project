@@ -376,7 +376,7 @@ plot(g,
 legend("topleft", legend = names(groups), fill = names(groups), bty = "n")
 dev.off()
 
-# Optional: export for Cytoscape (edges above the same cutoff)
+# Optional: export for Cytoscape (edges above the same cutoff)f
 exportNetworkToCytoscape(tom_sub,
                          edgeFile = "CytoscapeEdges.txt",
                          nodeFile = "CytoscapeNodes.txt",
