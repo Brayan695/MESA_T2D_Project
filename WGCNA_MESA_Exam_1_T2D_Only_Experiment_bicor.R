@@ -9,7 +9,7 @@ allowWGCNAThreads()
 # Network settings -----
 
 network_type = "unsigned"
-soft_power = 4                          
+soft_power = 3                          
 cor_fnc = "bicor"                       
 cor_options = list(maxPOutliers = 0.1)  # cap on how many points count as outliers
 min_module_size = 5
@@ -314,3 +314,73 @@ if (nrow(sig) > 0) {
 } else {
   cat("No module-trait associations at FDR < 0.05\n")
 }
+
+# Module Network Plot -----
+
+library(igraph)
+
+net_colors = mergedColors
+names(net_colors) = colnames(exam1_molecules)
+dimnames(TOM) = list(colnames(exam1_molecules), colnames(exam1_molecules))
+
+# Keep only metabolites assigned to a module (drop grey)
+mod_metabs = names(net_colors)[net_colors != "grey"]
+tom_sub = TOM[mod_metabs, mod_metabs]
+diag(tom_sub) = 0
+
+# Edge cutoff: keep only the strongest connections (lower the 0.80 to show more edges)
+edge_quantile = 0.80
+tom_cut = quantile(tom_sub[upper.tri(tom_sub)], edge_quantile)
+cat("TOM edge cutoff:", signif(tom_cut, 2), "\n")
+
+edge_mat = tom_sub
+edge_mat[edge_mat < tom_cut] = 0
+
+g = graph_from_adjacency_matrix(edge_mat, mode = "undirected", weighted = TRUE, diag = FALSE)
+
+# Node size by connectivity within its own module
+kWithin = intramodularConnectivity(adjacency, net_colors)$kWithin
+names(kWithin) = colnames(exam1_molecules)
+k_mod = kWithin[V(g)$name]
+V(g)$size = 4 + 8 * (k_mod - min(k_mod)) / (max(k_mod) - min(k_mod) + 1e-9)
+V(g)$color = net_colors[V(g)$name]
+
+# Label only the top 3 hub metabolites per module to avoid clutter
+hubs = unlist(lapply(split(V(g)$name, V(g)$color), function(m) {
+  m[order(kWithin[m], decreasing = TRUE)][seq_len(min(3, length(m)))]
+}))
+V(g)$label = ifelse(V(g)$name %in% hubs, V(g)$name, NA)
+
+# Layout pulls strongly connected metabolites together
+set.seed(1)
+lay = layout_with_fr(g, weights = E(g)$weight / max(E(g)$weight))
+
+# Shaded background for each module
+groups = split(seq_len(vcount(g)), V(g)$color)
+
+pdf("WGCNA_Module_Network.pdf", width = 10, height = 10)
+plot(g,
+     layout = lay,
+     vertex.color = V(g)$color,
+     vertex.size = V(g)$size,
+     vertex.label = V(g)$label,
+     vertex.label.cex = 0.6,
+     vertex.label.color = "black",
+     vertex.frame.color = "grey30",
+     edge.width = 0.5 + 4 * E(g)$weight / max(E(g)$weight),
+     edge.color = adjustcolor("grey40", 0.5),
+     mark.groups = groups,
+     mark.col = adjustcolor(names(groups), 0.2),
+     mark.border = NA,
+     main = "Metabolite co-abundance network by module")
+legend("topleft", legend = names(groups), fill = names(groups), bty = "n")
+dev.off()
+
+# Optional: export for Cytoscape (edges above the same cutoff)
+exportNetworkToCytoscape(tom_sub,
+                         edgeFile = "CytoscapeEdges.txt",
+                         nodeFile = "CytoscapeNodes.txt",
+                         weighted = TRUE,
+                         threshold = tom_cut,
+                         nodeNames = mod_metabs,
+                         nodeAttr = net_colors[mod_metabs])
