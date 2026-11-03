@@ -1,0 +1,175 @@
+"diabetes_status","response","n","variable","percent_within_status"
+"Normal","No",2569,"Reported_Since_Last_Visit",98.9980732177264
+"IFG","No",871,"Reported_Since_Last_Visit",96.4562569213732
+"Untreated diabetes","No",72,"Reported_Since_Last_Visit",87.8048780487805
+"Treated diabetes","No",360,"Reported_Since_Last_Visit",45.859872611465
+"Missing","No",92,"Reported_Since_Last_Visit",83.6363636363636
+"Unrecognized","No",0,"Reported_Since_Last_Visit",NA
+"Normal","Yes",18,"Reported_Since_Last_Visit",0.69364161849711
+"IFG","Yes",24,"Reported_Since_Last_Visit",2.6578073089701
+"Untreated diabetes","Yes",7,"Reported_Since_Last_Visit",8.53658536585366
+"Treated diabetes","Yes",416,"Reported_Since_Last_Visit",52.9936305732484
+"Missing","Yes",6,"Reported_Since_Last_Visit",5.45454545454545
+"Unrecognized","Yes",0,"Reported_Since_Last_Visit",NA
+"Normal","Unknown",4,"Reported_Since_Last_Visit",0.154142581888247
+"IFG","Unknown",6,"Reported_Since_Last_Visit",0.664451827242525
+"Untreated diabetes","Unknown",2,"Reported_Since_Last_Visit",2.4390243902439
+"Treated diabetes","Unknown",7,"Reported_Since_Last_Visit",0.89171974522293
+"Missing","Unknown",1,"Reported_Since_Last_Visit",0.909090909090909
+"Unrecognized","Unknown",0,"Reported_Since_Last_Visit",NA
+"Normal","Missing",4,"Reported_Since_Last_Visit",0.154142581888247
+"IFG","Missing",2,"Reported_Since_Last_Visit",0.221483942414175
+"Untreated diabetes","Missing",1,"Reported_Since_Last_Visit",1.21951219512195
+"Treated diabetes","Missing",2,"Reported_Since_Last_Visit",0.254777070063694
+"Missing","Missing",11,"Reported_Since_Last_Visit",10
+"Unrecognized","Missing",0,"Reported_Since_Last_Visit",NA
+"Normal","Unrecognized",0,"Reported_Since_Last_Visit",0
+"IFG","Unrecognized",0,"Reported_Since_Last_Visit",0
+"Untreated diabetes","Unrecognized",0,"Reported_Since_Last_Visit",0
+"Treated diabetes","Unrecognized",0,"Reported_Since_Last_Visit",0
+"Missing","Unrecognized",0,"Reported_Since_Last_Visit",0
+"Unrecognized","Unrecognized",0,"Reported_Since_Last_Visit",NA
+"Normal","Yes",4,"Reported_Medication",0.154142581888247
+"IFG","Yes",2,"Reported_Medication",0.221483942414175
+"Untreated diabetes","Yes",2,"Reported_Medication",2.4390243902439
+"Treated diabetes","Yes",397,"Reported_Medication",50.5732484076433
+"Missing","Yes",3,"Reported_Medication",2.72727272727273
+"Unrecognized","Yes",0,"Reported_Medication",NA
+"Normal","No",14,"Reported_Medication",0.539499036608863
+"IFG","No",22,"Reported_Medication",2.43632336655592
+"Untreated diabetes","No",5,"Reported_Medication",6.09756097560976
+"Treated diabetes","No",19,"Reported_Medication",2.4203821656051
+"Missing","No",3,"Reported_Medication",2.72727272727273
+"Unrecognized","No",0,"Reported_Medication",NA
+"Normal","Unknown",0,"Reported_Medication",0
+"IFG","Unknown",0,"Reported_Medication",0
+"Untreated diabetes","Unknown",0,"Reported_Medication",0
+"Treated diabetes","Unknown",0,"Reported_Medication",0
+"Missing","Unknown",0,"Reported_Medication",0
+"Unrecognized","Unknown",0,"Reported_Medication",NA
+"Normal","Missing",2577,"Reported_Medication",99.3063583815029
+"IFG","Missing",879,"Reported_Medication",97.3421926910299
+"Untreated diabetes","Missing",75,"Reported_Medication",91.4634146341463
+"Treated diabetes","Missing",369,"Reported_Medication",47.0063694267516
+"Missing","Missing",104,"Reported_Medication",94.5454545454545
+"Unrecognized","Missing",0,"Reported_Medication",NA
+"Normal","Unrecognized",0,"Reported_Medication",0
+"IFG","Unrecognized",0,"Reported_Medication",0
+"Untreated diabetes","Unrecognized",0,"Reported_Medication",0
+"Treated diabetes","Unrecognized",0,"Reported_Medication",0
+"Missing","Unrecognized",0,"Reported_Medication",0
+"Unrecognized","Unrecognized",0,"Reported_Medication",NA
+"Normal","Pills",1,"Reported_Medication_Type",0.0385356454720617
+"IFG","Pills",0,"Reported_Medication_Type",0
+"Untreated diabetes","Pills",0,"Reported_Medication_Type",0
+"Treated diabetes","Pills",39,"Reported_Medication_Type",4.96815286624204
+"Missing","Pills",0,"Reported_Medication_Type",0
+"Unrecognized","Pills",0,"Reported_Medication_Type",NA
+"Normal","Insulin",3,"Reported_Medication_Type",0.115606936416185
+"IFG","Insulin",2,"Reported_Medication_Type",0.221483942414175
+"Untreated diabetes","Insulin",2,"Reported_Medication_Type",2.4390243902439
+"Treated diabetes","Insulin",319,"Reported_Medication_Type",40.6369426751592
+"Missing","Insulin",3,"Reported_Medication_Type",2.72727272727273
+"Unrecognized","Insulin",0,"Reported_Medication_Type",NA
+"Normal","Insulin and pills",0,"Reported_Medication_Type",0
+"IFG","Insulin and pills",0,"Reported_Medication_Type",0
+"Untreated diabetes","Insulin and pills",0,"Reported_Medication_Type",0
+"Treated diabetes","Insulin and pills",39,"Reported_Medication_Type",4.96815286624204
+"Missing","Insulin and pills",0,"Reported_Medication_Type",0
+"Unrecognized","Insulin and pills",0,"Reported_Medication_Type",NA
+"Normal","Other injections",0,"Reported_Medication_Type",0
+"IFG","Other injections",0,"Reported_Medication_Type",0
+"Untreated diabetes","Other injections",0,"Reported_Medication_Type",0
+"Treated diabetes","Other injections",0,"Reported_Medication_Type",0
+"Missing","Other injections",0,"Reported_Medication_Type",0
+"Unrecognized","Other injections",0,"Reported_Medication_Type",NA
+"Normal","Missing",2591,"Reported_Medication_Type",99.8458574181117
+"IFG","Missing",901,"Reported_Medication_Type",99.7785160575858
+"Untreated diabetes","Missing",80,"Reported_Medication_Type",97.5609756097561
+"Treated diabetes","Missing",388,"Reported_Medication_Type",49.4267515923567
+"Missing","Missing",107,"Reported_Medication_Type",97.2727272727273
+"Unrecognized","Missing",0,"Reported_Medication_Type",NA
+"Normal","Unrecognized",0,"Reported_Medication_Type",0
+"IFG","Unrecognized",0,"Reported_Medication_Type",0
+"Untreated diabetes","Unrecognized",0,"Reported_Medication_Type",0
+"Treated diabetes","Unrecognized",0,"Reported_Medication_Type",0
+"Missing","Unrecognized",0,"Reported_Medication_Type",0
+"Unrecognized","Unrecognized",0,"Reported_Medication_Type",NA
+"Normal","No",2580,"Phlebotomy_Diabetes_Medication",99.4219653179191
+"IFG","No",893,"Phlebotomy_Diabetes_Medication",98.8925802879291
+"Untreated diabetes","No",81,"Phlebotomy_Diabetes_Medication",98.780487804878
+"Treated diabetes","No",81,"Phlebotomy_Diabetes_Medication",10.3184713375796
+"Missing","No",35,"Phlebotomy_Diabetes_Medication",31.8181818181818
+"Unrecognized","No",0,"Phlebotomy_Diabetes_Medication",NA
+"Normal","Yes",0,"Phlebotomy_Diabetes_Medication",0
+"IFG","Yes",0,"Phlebotomy_Diabetes_Medication",0
+"Untreated diabetes","Yes",0,"Phlebotomy_Diabetes_Medication",0
+"Treated diabetes","Yes",697,"Phlebotomy_Diabetes_Medication",88.7898089171974
+"Missing","Yes",1,"Phlebotomy_Diabetes_Medication",0.909090909090909
+"Unrecognized","Yes",0,"Phlebotomy_Diabetes_Medication",NA
+"Normal","Unknown",0,"Phlebotomy_Diabetes_Medication",0
+"IFG","Unknown",2,"Phlebotomy_Diabetes_Medication",0.221483942414175
+"Untreated diabetes","Unknown",1,"Phlebotomy_Diabetes_Medication",1.21951219512195
+"Treated diabetes","Unknown",1,"Phlebotomy_Diabetes_Medication",0.127388535031847
+"Missing","Unknown",2,"Phlebotomy_Diabetes_Medication",1.81818181818182
+"Unrecognized","Unknown",0,"Phlebotomy_Diabetes_Medication",NA
+"Normal","Missing",15,"Phlebotomy_Diabetes_Medication",0.578034682080925
+"IFG","Missing",8,"Phlebotomy_Diabetes_Medication",0.8859357696567
+"Untreated diabetes","Missing",0,"Phlebotomy_Diabetes_Medication",0
+"Treated diabetes","Missing",6,"Phlebotomy_Diabetes_Medication",0.764331210191083
+"Missing","Missing",72,"Phlebotomy_Diabetes_Medication",65.4545454545455
+"Unrecognized","Missing",0,"Phlebotomy_Diabetes_Medication",NA
+"Normal","Unrecognized",0,"Phlebotomy_Diabetes_Medication",0
+"IFG","Unrecognized",0,"Phlebotomy_Diabetes_Medication",0
+"Untreated diabetes","Unrecognized",0,"Phlebotomy_Diabetes_Medication",0
+"Treated diabetes","Unrecognized",0,"Phlebotomy_Diabetes_Medication",0
+"Missing","Unrecognized",0,"Phlebotomy_Diabetes_Medication",0
+"Unrecognized","Unrecognized",0,"Phlebotomy_Diabetes_Medication",NA
+"Normal","No",2595,"Insulin_Medication",100
+"IFG","No",903,"Insulin_Medication",100
+"Untreated diabetes","No",82,"Insulin_Medication",100
+"Treated diabetes","No",645,"Insulin_Medication",82.1656050955414
+"Missing","No",101,"Insulin_Medication",91.8181818181818
+"Unrecognized","No",0,"Insulin_Medication",NA
+"Normal","Yes",0,"Insulin_Medication",0
+"IFG","Yes",0,"Insulin_Medication",0
+"Untreated diabetes","Yes",0,"Insulin_Medication",0
+"Treated diabetes","Yes",140,"Insulin_Medication",17.8343949044586
+"Missing","Yes",1,"Insulin_Medication",0.909090909090909
+"Unrecognized","Yes",0,"Insulin_Medication",NA
+"Normal","Missing",0,"Insulin_Medication",0
+"IFG","Missing",0,"Insulin_Medication",0
+"Untreated diabetes","Missing",0,"Insulin_Medication",0
+"Treated diabetes","Missing",0,"Insulin_Medication",0
+"Missing","Missing",8,"Insulin_Medication",7.27272727272727
+"Unrecognized","Missing",0,"Insulin_Medication",NA
+"Normal","Unrecognized",0,"Insulin_Medication",0
+"IFG","Unrecognized",0,"Insulin_Medication",0
+"Untreated diabetes","Unrecognized",0,"Insulin_Medication",0
+"Treated diabetes","Unrecognized",0,"Insulin_Medication",0
+"Missing","Unrecognized",0,"Insulin_Medication",0
+"Unrecognized","Unrecognized",0,"Insulin_Medication",NA
+"Normal","No",2595,"Biguanide_Medication",100
+"IFG","No",903,"Biguanide_Medication",100
+"Untreated diabetes","No",82,"Biguanide_Medication",100
+"Treated diabetes","No",313,"Biguanide_Medication",39.8726114649682
+"Missing","No",98,"Biguanide_Medication",89.0909090909091
+"Unrecognized","No",0,"Biguanide_Medication",NA
+"Normal","Yes",0,"Biguanide_Medication",0
+"IFG","Yes",0,"Biguanide_Medication",0
+"Untreated diabetes","Yes",0,"Biguanide_Medication",0
+"Treated diabetes","Yes",472,"Biguanide_Medication",60.1273885350318
+"Missing","Yes",4,"Biguanide_Medication",3.63636363636364
+"Unrecognized","Yes",0,"Biguanide_Medication",NA
+"Normal","Missing",0,"Biguanide_Medication",0
+"IFG","Missing",0,"Biguanide_Medication",0
+"Untreated diabetes","Missing",0,"Biguanide_Medication",0
+"Treated diabetes","Missing",0,"Biguanide_Medication",0
+"Missing","Missing",8,"Biguanide_Medication",7.27272727272727
+"Unrecognized","Missing",0,"Biguanide_Medication",NA
+"Normal","Unrecognized",0,"Biguanide_Medication",0
+"IFG","Unrecognized",0,"Biguanide_Medication",0
+"Untreated diabetes","Unrecognized",0,"Biguanide_Medication",0
+"Treated diabetes","Unrecognized",0,"Biguanide_Medication",0
+"Missing","Unrecognized",0,"Biguanide_Medication",0
+"Unrecognized","Unrecognized",0,"Biguanide_Medication",NA

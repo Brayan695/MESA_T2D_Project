@@ -1,0 +1,10 @@
+"metric","value"
+"Total records",4475
+"Unique nonmissing IDs",4475
+"Records with missing ID",0
+"Records with repeated ID",0
+"Extra records beyond first occurrence of ID",0
+"Repeated rows across selected variables",0
+"Known diabetes status",4365
+"SBP below DBP",0
+"Noninteger age",0
