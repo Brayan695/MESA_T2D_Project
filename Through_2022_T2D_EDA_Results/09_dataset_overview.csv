@@ -1,0 +1,13 @@
+"metric","value"
+"Total records",6452
+"Unique nonmissing IDs",6452
+"Records with missing ID",0
+"Records with repeated ID",0
+"Extra occurrences of an ID",0
+"Repeated rows across selected variables",0
+"exall=0",6447
+"exall=1",5
+"exall missing or invalid",0
+"expvd=0",6448
+"expvd=1",4
+"expvd missing or invalid",0
