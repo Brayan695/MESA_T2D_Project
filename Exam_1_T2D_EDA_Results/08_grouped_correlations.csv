@@ -1,0 +1,26 @@
+"group","variable_x","variable_y","n_pairs","spearman_rho"
+"All","BMI","Glucose",6436,0.267252622220974
+"All","Waist","Glucose",6436,0.309661525639692
+"All","Glucose","Insulin",6425,0.383840867001861
+"All","Triglycerides","HDL",6435,-0.466181122652264
+"All","UACR","Glucose",6408,0.262917709869133
+"Normal","BMI","Glucose",4740,0.185318845025999
+"Normal","Waist","Glucose",4740,0.23060978132739
+"Normal","Glucose","Insulin",4731,0.309570645917153
+"Normal","Triglycerides","HDL",4735,-0.447606750599151
+"Normal","UACR","Glucose",4718,0.100962434870921
+"IFG","BMI","Glucose",894,0.119282821503145
+"IFG","Waist","Glucose",894,0.134705701389884
+"IFG","Glucose","Insulin",894,0.119104942481666
+"IFG","Triglycerides","HDL",894,-0.447167680248605
+"IFG","UACR","Glucose",893,0.05508377271326
+"Untreated diabetes","BMI","Glucose",171,0.0347762743551584
+"Untreated diabetes","Waist","Glucose",171,0.0811096641378674
+"Untreated diabetes","Glucose","Insulin",170,-0.225677295528626
+"Untreated diabetes","Triglycerides","HDL",171,-0.536840611081279
+"Untreated diabetes","UACR","Glucose",171,0.173291269480315
+"Treated diabetes","BMI","Glucose",631,0.0188118132774537
+"Treated diabetes","Waist","Glucose",631,0.00869200376231277
+"Treated diabetes","Glucose","Insulin",630,0.0127554310614618
+"Treated diabetes","Triglycerides","HDL",630,-0.441269859113984
+"Treated diabetes","UACR","Glucose",626,0.159689592176489

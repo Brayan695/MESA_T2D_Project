@@ -1,0 +1,12 @@
+"metric","value"
+"Total records",6452
+"Unique nonmissing IDs",6452
+"Records with missing ID",0
+"Records with repeated ID",0
+"Extra repeated ID records",0
+"Repeated rows across selected variables",0
+"Diabetes with missing subtype",171
+"Discordant diabetes status and type",0
+"SBP below DBP (flagged; retained)",0
+"Age outside 45-84 (flagged; retained)",6
+"Insulin below-limit flags (not automatically linked to recoded assay)",4

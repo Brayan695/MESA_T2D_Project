@@ -1,0 +1,25 @@
+"algorithm_status","recorded_type","Freq"
+"Normal","Type 1",0
+"IFG","Type 1",0
+"Untreated diabetes","Type 1",0
+"Treated diabetes","Type 1",10
+"Missing","Type 1",0
+"Unrecognized","Type 1",0
+"Normal","Type 2",0
+"IFG","Type 2",0
+"Untreated diabetes","Type 2",0
+"Treated diabetes","Type 2",621
+"Missing","Type 2",0
+"Unrecognized","Type 2",0
+"Normal","Missing",4740
+"IFG","Missing",894
+"Untreated diabetes","Missing",171
+"Treated diabetes","Missing",0
+"Missing","Missing",16
+"Unrecognized","Missing",0
+"Normal","Unrecognized",0
+"IFG","Unrecognized",0
+"Untreated diabetes","Unrecognized",0
+"Treated diabetes","Unrecognized",0
+"Missing","Unrecognized",0
+"Unrecognized","Unrecognized",0
