@@ -1,0 +1,512 @@
+"group","variable","category","n","n_records","percent"
+"All","Sex","Female",1651,3135,52.6634768740032
+"All","Sex","Male",1484,3135,47.3365231259968
+"All","Sex","Missing",0,3135,0
+"All","Sex","Unrecognized",0,3135,0
+"All","Race","White",1279,3135,40.7974481658692
+"All","Race","Chinese",405,3135,12.9186602870813
+"All","Race","Black",766,3135,24.4338118022329
+"All","Race","Hispanic/Latino",685,3135,21.8500797448166
+"All","Race","Missing",0,3135,0
+"All","Race","Unrecognized",0,3135,0
+"All","BMI_Category","Normal",896,3135,28.5805422647528
+"All","BMI_Category","Grade 1 overweight",1186,3135,37.8309409888357
+"All","BMI_Category","Grade 2 overweight",917,3135,29.2503987240829
+"All","BMI_Category","Grade 3 overweight",122,3135,3.89154704944179
+"All","BMI_Category","Missing",14,3135,0.446570972886762
+"All","BMI_Category","Unrecognized",0,3135,0
+"All","Fasting_Sample","Less than 8 hours",5,3135,0.159489633173844
+"All","Fasting_Sample","At least 8 hours",3002,3135,95.7575757575758
+"All","Fasting_Sample","Missing",128,3135,4.0829346092504
+"All","Fasting_Sample","Unrecognized",0,3135,0
+"All","Diabetes_Status","Normal",1563,3135,49.8564593301435
+"All","Diabetes_Status","IFG",700,3135,22.3285486443381
+"All","Diabetes_Status","Untreated diabetes",118,3135,3.76395534290271
+"All","Diabetes_Status","Treated diabetes",616,3135,19.6491228070175
+"All","Diabetes_Status","Missing",138,3135,4.40191387559809
+"All","Diabetes_Status","Unrecognized",0,3135,0
+"All","Diabetes_Binary_Source","Normal or IFG",2263,3135,72.1850079744817
+"All","Diabetes_Binary_Source","Diabetes",734,3135,23.4130781499203
+"All","Diabetes_Binary_Source","Missing",138,3135,4.40191387559809
+"All","Diabetes_Binary_Source","Unrecognized",0,3135,0
+"All","Self_Reported_Diabetes","No",2324,3135,74.1307814992026
+"All","Self_Reported_Diabetes","Yes",370,3135,11.8022328548644
+"All","Self_Reported_Diabetes","Don't know",12,3135,0.382775119617225
+"All","Self_Reported_Diabetes","Missing",429,3135,13.6842105263158
+"All","Self_Reported_Diabetes","Unrecognized",0,3135,0
+"All","Diabetes_Medicine","No",65,3135,2.07336523125997
+"All","Diabetes_Medicine","Yes",302,3135,9.63317384370016
+"All","Diabetes_Medicine","Unsure",2,3135,0.0637958532695375
+"All","Diabetes_Medicine","Missing",2766,3135,88.2296650717703
+"All","Diabetes_Medicine","Unrecognized",0,3135,0
+"All","Medicine_Type","Pills",26,3135,0.829346092503987
+"All","Medicine_Type","Insulin",244,3135,7.78309409888357
+"All","Medicine_Type","Insulin and pills",31,3135,0.988835725677831
+"All","Medicine_Type","Other injections",1,3135,0.0318979266347687
+"All","Medicine_Type","Missing",2833,3135,90.3668261562998
+"All","Medicine_Type","Unrecognized",0,3135,0
+"All","Insulin_Medication","No",2991,3135,95.4066985645933
+"All","Insulin_Medication","Yes",124,3135,3.95534290271132
+"All","Insulin_Medication","Missing",20,3135,0.637958532695375
+"All","Insulin_Medication","Unrecognized",0,3135,0
+"All","Biguanide_Medication","No",2673,3135,85.2631578947368
+"All","Biguanide_Medication","Yes",442,3135,14.0988835725678
+"All","Biguanide_Medication","Missing",20,3135,0.637958532695375
+"All","Biguanide_Medication","Unrecognized",0,3135,0
+"All","Smoking","Never",1437,3135,45.8373205741627
+"All","Smoking","Former",1517,3135,48.3891547049442
+"All","Smoking","Current",181,3135,5.77352472089314
+"All","Smoking","Missing",0,3135,0
+"All","Smoking","Unrecognized",0,3135,0
+"All","Undetectable_Albumin","Undetectable albumin",23,3135,0.733652312599681
+"All","Undetectable_Albumin","Missing",3112,3135,99.2663476874003
+"All","Undetectable_Albumin","Unrecognized",0,3135,0
+"All","Kidney_Disease","No",2961,3135,94.4497607655502
+"All","Kidney_Disease","Yes",131,3135,4.1786283891547
+"All","Kidney_Disease","Don't know",26,3135,0.829346092503987
+"All","Kidney_Disease","Missing",17,3135,0.542264752791069
+"All","Kidney_Disease","Unrecognized",0,3135,0
+"All","Age_Group","<55",0,3135,0
+"All","Age_Group","55-64",456,3135,14.5454545454545
+"All","Age_Group","65-74",1245,3135,39.7129186602871
+"All","Age_Group","75-84",1003,3135,31.993620414673
+"All","Age_Group","85+",431,3135,13.7480063795853
+"All","Age_Group","Missing",0,3135,0
+"Normal","Sex","Female",885,1563,56.6218809980806
+"Normal","Sex","Male",678,1563,43.3781190019194
+"Normal","Sex","Missing",0,1563,0
+"Normal","Sex","Unrecognized",0,1563,0
+"Normal","Race","White",749,1563,47.9206653870761
+"Normal","Race","Chinese",167,1563,10.6845809341011
+"Normal","Race","Black",362,1563,23.1605886116443
+"Normal","Race","Hispanic/Latino",285,1563,18.2341650671785
+"Normal","Race","Missing",0,1563,0
+"Normal","Race","Unrecognized",0,1563,0
+"Normal","BMI_Category","Normal",575,1563,36.7882277671145
+"Normal","BMI_Category","Grade 1 overweight",601,1563,38.4516954574536
+"Normal","BMI_Category","Grade 2 overweight",352,1563,22.5207933461292
+"Normal","BMI_Category","Grade 3 overweight",30,1563,1.91938579654511
+"Normal","BMI_Category","Missing",5,1563,0.319897632757518
+"Normal","BMI_Category","Unrecognized",0,1563,0
+"Normal","Fasting_Sample","Less than 8 hours",3,1563,0.191938579654511
+"Normal","Fasting_Sample","At least 8 hours",1560,1563,99.8080614203455
+"Normal","Fasting_Sample","Missing",0,1563,0
+"Normal","Fasting_Sample","Unrecognized",0,1563,0
+"Normal","Diabetes_Status","Normal",1563,1563,100
+"Normal","Diabetes_Status","IFG",0,1563,0
+"Normal","Diabetes_Status","Untreated diabetes",0,1563,0
+"Normal","Diabetes_Status","Treated diabetes",0,1563,0
+"Normal","Diabetes_Status","Missing",0,1563,0
+"Normal","Diabetes_Status","Unrecognized",0,1563,0
+"Normal","Diabetes_Binary_Source","Normal or IFG",1563,1563,100
+"Normal","Diabetes_Binary_Source","Diabetes",0,1563,0
+"Normal","Diabetes_Binary_Source","Missing",0,1563,0
+"Normal","Diabetes_Binary_Source","Unrecognized",0,1563,0
+"Normal","Self_Reported_Diabetes","No",1500,1563,95.9692898272553
+"Normal","Self_Reported_Diabetes","Yes",19,1563,1.21561100447857
+"Normal","Self_Reported_Diabetes","Don't know",1,1563,0.0639795265515035
+"Normal","Self_Reported_Diabetes","Missing",43,1563,2.75111964171465
+"Normal","Self_Reported_Diabetes","Unrecognized",0,1563,0
+"Normal","Diabetes_Medicine","No",15,1563,0.959692898272553
+"Normal","Diabetes_Medicine","Yes",4,1563,0.255918106206014
+"Normal","Diabetes_Medicine","Unsure",0,1563,0
+"Normal","Diabetes_Medicine","Missing",1544,1563,98.7843889955214
+"Normal","Diabetes_Medicine","Unrecognized",0,1563,0
+"Normal","Medicine_Type","Pills",0,1563,0
+"Normal","Medicine_Type","Insulin",4,1563,0.255918106206014
+"Normal","Medicine_Type","Insulin and pills",0,1563,0
+"Normal","Medicine_Type","Other injections",0,1563,0
+"Normal","Medicine_Type","Missing",1559,1563,99.744081893794
+"Normal","Medicine_Type","Unrecognized",0,1563,0
+"Normal","Insulin_Medication","No",1555,1563,99.488163787588
+"Normal","Insulin_Medication","Yes",0,1563,0
+"Normal","Insulin_Medication","Missing",8,1563,0.511836212412028
+"Normal","Insulin_Medication","Unrecognized",0,1563,0
+"Normal","Biguanide_Medication","No",1555,1563,99.488163787588
+"Normal","Biguanide_Medication","Yes",0,1563,0
+"Normal","Biguanide_Medication","Missing",8,1563,0.511836212412028
+"Normal","Biguanide_Medication","Unrecognized",0,1563,0
+"Normal","Smoking","Never",718,1563,45.9373000639795
+"Normal","Smoking","Former",757,1563,48.4325015994882
+"Normal","Smoking","Current",88,1563,5.63019833653231
+"Normal","Smoking","Missing",0,1563,0
+"Normal","Smoking","Unrecognized",0,1563,0
+"Normal","Undetectable_Albumin","Undetectable albumin",16,1563,1.02367242482406
+"Normal","Undetectable_Albumin","Missing",1547,1563,98.9763275751759
+"Normal","Undetectable_Albumin","Unrecognized",0,1563,0
+"Normal","Kidney_Disease","No",1499,1563,95.9053103007038
+"Normal","Kidney_Disease","Yes",43,1563,2.75111964171465
+"Normal","Kidney_Disease","Don't know",9,1563,0.575815738963532
+"Normal","Kidney_Disease","Missing",12,1563,0.767754318618042
+"Normal","Kidney_Disease","Unrecognized",0,1563,0
+"Normal","Age_Group","<55",0,1563,0
+"Normal","Age_Group","55-64",250,1563,15.9948816378759
+"Normal","Age_Group","65-74",614,1563,39.2834293026232
+"Normal","Age_Group","75-84",477,1563,30.5182341650672
+"Normal","Age_Group","85+",222,1563,14.2034548944338
+"Normal","Age_Group","Missing",0,1563,0
+"IFG","Sex","Female",329,700,47
+"IFG","Sex","Male",371,700,53
+"IFG","Sex","Missing",0,700,0
+"IFG","Sex","Unrecognized",0,700,0
+"IFG","Race","White",297,700,42.4285714285714
+"IFG","Race","Chinese",104,700,14.8571428571429
+"IFG","Race","Black",141,700,20.1428571428571
+"IFG","Race","Hispanic/Latino",158,700,22.5714285714286
+"IFG","Race","Missing",0,700,0
+"IFG","Race","Unrecognized",0,700,0
+"IFG","BMI_Category","Normal",145,700,20.7142857142857
+"IFG","BMI_Category","Grade 1 overweight",290,700,41.4285714285714
+"IFG","BMI_Category","Grade 2 overweight",231,700,33
+"IFG","BMI_Category","Grade 3 overweight",33,700,4.71428571428571
+"IFG","BMI_Category","Missing",1,700,0.142857142857143
+"IFG","BMI_Category","Unrecognized",0,700,0
+"IFG","Fasting_Sample","Less than 8 hours",1,700,0.142857142857143
+"IFG","Fasting_Sample","At least 8 hours",699,700,99.8571428571429
+"IFG","Fasting_Sample","Missing",0,700,0
+"IFG","Fasting_Sample","Unrecognized",0,700,0
+"IFG","Diabetes_Status","Normal",0,700,0
+"IFG","Diabetes_Status","IFG",700,700,100
+"IFG","Diabetes_Status","Untreated diabetes",0,700,0
+"IFG","Diabetes_Status","Treated diabetes",0,700,0
+"IFG","Diabetes_Status","Missing",0,700,0
+"IFG","Diabetes_Status","Unrecognized",0,700,0
+"IFG","Diabetes_Binary_Source","Normal or IFG",700,700,100
+"IFG","Diabetes_Binary_Source","Diabetes",0,700,0
+"IFG","Diabetes_Binary_Source","Missing",0,700,0
+"IFG","Diabetes_Binary_Source","Unrecognized",0,700,0
+"IFG","Self_Reported_Diabetes","No",623,700,89
+"IFG","Self_Reported_Diabetes","Yes",24,700,3.42857142857143
+"IFG","Self_Reported_Diabetes","Don't know",4,700,0.571428571428571
+"IFG","Self_Reported_Diabetes","Missing",49,700,7
+"IFG","Self_Reported_Diabetes","Unrecognized",0,700,0
+"IFG","Diabetes_Medicine","No",21,700,3
+"IFG","Diabetes_Medicine","Yes",3,700,0.428571428571429
+"IFG","Diabetes_Medicine","Unsure",0,700,0
+"IFG","Diabetes_Medicine","Missing",676,700,96.5714285714286
+"IFG","Diabetes_Medicine","Unrecognized",0,700,0
+"IFG","Medicine_Type","Pills",0,700,0
+"IFG","Medicine_Type","Insulin",2,700,0.285714285714286
+"IFG","Medicine_Type","Insulin and pills",0,700,0
+"IFG","Medicine_Type","Other injections",1,700,0.142857142857143
+"IFG","Medicine_Type","Missing",697,700,99.5714285714286
+"IFG","Medicine_Type","Unrecognized",0,700,0
+"IFG","Insulin_Medication","No",697,700,99.5714285714286
+"IFG","Insulin_Medication","Yes",0,700,0
+"IFG","Insulin_Medication","Missing",3,700,0.428571428571429
+"IFG","Insulin_Medication","Unrecognized",0,700,0
+"IFG","Biguanide_Medication","No",697,700,99.5714285714286
+"IFG","Biguanide_Medication","Yes",0,700,0
+"IFG","Biguanide_Medication","Missing",3,700,0.428571428571429
+"IFG","Biguanide_Medication","Unrecognized",0,700,0
+"IFG","Smoking","Never",328,700,46.8571428571429
+"IFG","Smoking","Former",333,700,47.5714285714286
+"IFG","Smoking","Current",39,700,5.57142857142857
+"IFG","Smoking","Missing",0,700,0
+"IFG","Smoking","Unrecognized",0,700,0
+"IFG","Undetectable_Albumin","Undetectable albumin",3,700,0.428571428571429
+"IFG","Undetectable_Albumin","Missing",697,700,99.5714285714286
+"IFG","Undetectable_Albumin","Unrecognized",0,700,0
+"IFG","Kidney_Disease","No",669,700,95.5714285714286
+"IFG","Kidney_Disease","Yes",19,700,2.71428571428571
+"IFG","Kidney_Disease","Don't know",11,700,1.57142857142857
+"IFG","Kidney_Disease","Missing",1,700,0.142857142857143
+"IFG","Kidney_Disease","Unrecognized",0,700,0
+"IFG","Age_Group","<55",0,700,0
+"IFG","Age_Group","55-64",105,700,15
+"IFG","Age_Group","65-74",275,700,39.2857142857143
+"IFG","Age_Group","75-84",238,700,34
+"IFG","Age_Group","85+",82,700,11.7142857142857
+"IFG","Age_Group","Missing",0,700,0
+"Untreated diabetes","Sex","Female",46,118,38.9830508474576
+"Untreated diabetes","Sex","Male",72,118,61.0169491525424
+"Untreated diabetes","Sex","Missing",0,118,0
+"Untreated diabetes","Sex","Unrecognized",0,118,0
+"Untreated diabetes","Race","White",45,118,38.135593220339
+"Untreated diabetes","Race","Chinese",16,118,13.5593220338983
+"Untreated diabetes","Race","Black",26,118,22.0338983050847
+"Untreated diabetes","Race","Hispanic/Latino",31,118,26.271186440678
+"Untreated diabetes","Race","Missing",0,118,0
+"Untreated diabetes","Race","Unrecognized",0,118,0
+"Untreated diabetes","BMI_Category","Normal",28,118,23.728813559322
+"Untreated diabetes","BMI_Category","Grade 1 overweight",41,118,34.7457627118644
+"Untreated diabetes","BMI_Category","Grade 2 overweight",43,118,36.4406779661017
+"Untreated diabetes","BMI_Category","Grade 3 overweight",6,118,5.08474576271186
+"Untreated diabetes","BMI_Category","Missing",0,118,0
+"Untreated diabetes","BMI_Category","Unrecognized",0,118,0
+"Untreated diabetes","Fasting_Sample","Less than 8 hours",0,118,0
+"Untreated diabetes","Fasting_Sample","At least 8 hours",118,118,100
+"Untreated diabetes","Fasting_Sample","Missing",0,118,0
+"Untreated diabetes","Fasting_Sample","Unrecognized",0,118,0
+"Untreated diabetes","Diabetes_Status","Normal",0,118,0
+"Untreated diabetes","Diabetes_Status","IFG",0,118,0
+"Untreated diabetes","Diabetes_Status","Untreated diabetes",118,118,100
+"Untreated diabetes","Diabetes_Status","Treated diabetes",0,118,0
+"Untreated diabetes","Diabetes_Status","Missing",0,118,0
+"Untreated diabetes","Diabetes_Status","Unrecognized",0,118,0
+"Untreated diabetes","Diabetes_Binary_Source","Normal or IFG",0,118,0
+"Untreated diabetes","Diabetes_Binary_Source","Diabetes",118,118,100
+"Untreated diabetes","Diabetes_Binary_Source","Missing",0,118,0
+"Untreated diabetes","Diabetes_Binary_Source","Unrecognized",0,118,0
+"Untreated diabetes","Self_Reported_Diabetes","No",76,118,64.406779661017
+"Untreated diabetes","Self_Reported_Diabetes","Yes",19,118,16.1016949152542
+"Untreated diabetes","Self_Reported_Diabetes","Don't know",3,118,2.54237288135593
+"Untreated diabetes","Self_Reported_Diabetes","Missing",20,118,16.9491525423729
+"Untreated diabetes","Self_Reported_Diabetes","Unrecognized",0,118,0
+"Untreated diabetes","Diabetes_Medicine","No",18,118,15.2542372881356
+"Untreated diabetes","Diabetes_Medicine","Yes",1,118,0.847457627118644
+"Untreated diabetes","Diabetes_Medicine","Unsure",0,118,0
+"Untreated diabetes","Diabetes_Medicine","Missing",99,118,83.8983050847458
+"Untreated diabetes","Diabetes_Medicine","Unrecognized",0,118,0
+"Untreated diabetes","Medicine_Type","Pills",0,118,0
+"Untreated diabetes","Medicine_Type","Insulin",1,118,0.847457627118644
+"Untreated diabetes","Medicine_Type","Insulin and pills",0,118,0
+"Untreated diabetes","Medicine_Type","Other injections",0,118,0
+"Untreated diabetes","Medicine_Type","Missing",117,118,99.1525423728814
+"Untreated diabetes","Medicine_Type","Unrecognized",0,118,0
+"Untreated diabetes","Insulin_Medication","No",118,118,100
+"Untreated diabetes","Insulin_Medication","Yes",0,118,0
+"Untreated diabetes","Insulin_Medication","Missing",0,118,0
+"Untreated diabetes","Insulin_Medication","Unrecognized",0,118,0
+"Untreated diabetes","Biguanide_Medication","No",118,118,100
+"Untreated diabetes","Biguanide_Medication","Yes",0,118,0
+"Untreated diabetes","Biguanide_Medication","Missing",0,118,0
+"Untreated diabetes","Biguanide_Medication","Unrecognized",0,118,0
+"Untreated diabetes","Smoking","Never",57,118,48.3050847457627
+"Untreated diabetes","Smoking","Former",55,118,46.6101694915254
+"Untreated diabetes","Smoking","Current",6,118,5.08474576271186
+"Untreated diabetes","Smoking","Missing",0,118,0
+"Untreated diabetes","Smoking","Unrecognized",0,118,0
+"Untreated diabetes","Undetectable_Albumin","Undetectable albumin",0,118,0
+"Untreated diabetes","Undetectable_Albumin","Missing",118,118,100
+"Untreated diabetes","Undetectable_Albumin","Unrecognized",0,118,0
+"Untreated diabetes","Kidney_Disease","No",114,118,96.6101694915254
+"Untreated diabetes","Kidney_Disease","Yes",3,118,2.54237288135593
+"Untreated diabetes","Kidney_Disease","Don't know",0,118,0
+"Untreated diabetes","Kidney_Disease","Missing",1,118,0.847457627118644
+"Untreated diabetes","Kidney_Disease","Unrecognized",0,118,0
+"Untreated diabetes","Age_Group","<55",0,118,0
+"Untreated diabetes","Age_Group","55-64",14,118,11.864406779661
+"Untreated diabetes","Age_Group","65-74",47,118,39.8305084745763
+"Untreated diabetes","Age_Group","75-84",41,118,34.7457627118644
+"Untreated diabetes","Age_Group","85+",16,118,13.5593220338983
+"Untreated diabetes","Age_Group","Missing",0,118,0
+"Treated diabetes","Sex","Female",303,616,49.1883116883117
+"Treated diabetes","Sex","Male",313,616,50.8116883116883
+"Treated diabetes","Sex","Missing",0,616,0
+"Treated diabetes","Sex","Unrecognized",0,616,0
+"Treated diabetes","Race","White",145,616,23.538961038961
+"Treated diabetes","Race","Chinese",90,616,14.6103896103896
+"Treated diabetes","Race","Black",186,616,30.1948051948052
+"Treated diabetes","Race","Hispanic/Latino",195,616,31.6558441558442
+"Treated diabetes","Race","Missing",0,616,0
+"Treated diabetes","Race","Unrecognized",0,616,0
+"Treated diabetes","BMI_Category","Normal",101,616,16.3961038961039
+"Treated diabetes","BMI_Category","Grade 1 overweight",203,616,32.9545454545455
+"Treated diabetes","BMI_Category","Grade 2 overweight",260,616,42.2077922077922
+"Treated diabetes","BMI_Category","Grade 3 overweight",50,616,8.11688311688312
+"Treated diabetes","BMI_Category","Missing",2,616,0.324675324675325
+"Treated diabetes","BMI_Category","Unrecognized",0,616,0
+"Treated diabetes","Fasting_Sample","Less than 8 hours",0,616,0
+"Treated diabetes","Fasting_Sample","At least 8 hours",615,616,99.8376623376623
+"Treated diabetes","Fasting_Sample","Missing",1,616,0.162337662337662
+"Treated diabetes","Fasting_Sample","Unrecognized",0,616,0
+"Treated diabetes","Diabetes_Status","Normal",0,616,0
+"Treated diabetes","Diabetes_Status","IFG",0,616,0
+"Treated diabetes","Diabetes_Status","Untreated diabetes",0,616,0
+"Treated diabetes","Diabetes_Status","Treated diabetes",616,616,100
+"Treated diabetes","Diabetes_Status","Missing",0,616,0
+"Treated diabetes","Diabetes_Status","Unrecognized",0,616,0
+"Treated diabetes","Diabetes_Binary_Source","Normal or IFG",0,616,0
+"Treated diabetes","Diabetes_Binary_Source","Diabetes",616,616,100
+"Treated diabetes","Diabetes_Binary_Source","Missing",0,616,0
+"Treated diabetes","Diabetes_Binary_Source","Unrecognized",0,616,0
+"Treated diabetes","Self_Reported_Diabetes","No",25,616,4.05844155844156
+"Treated diabetes","Self_Reported_Diabetes","Yes",291,616,47.2402597402597
+"Treated diabetes","Self_Reported_Diabetes","Don't know",3,616,0.487012987012987
+"Treated diabetes","Self_Reported_Diabetes","Missing",297,616,48.2142857142857
+"Treated diabetes","Self_Reported_Diabetes","Unrecognized",0,616,0
+"Treated diabetes","Diabetes_Medicine","No",10,616,1.62337662337662
+"Treated diabetes","Diabetes_Medicine","Yes",280,616,45.4545454545455
+"Treated diabetes","Diabetes_Medicine","Unsure",1,616,0.162337662337662
+"Treated diabetes","Diabetes_Medicine","Missing",325,616,52.7597402597403
+"Treated diabetes","Diabetes_Medicine","Unrecognized",0,616,0
+"Treated diabetes","Medicine_Type","Pills",24,616,3.8961038961039
+"Treated diabetes","Medicine_Type","Insulin",226,616,36.6883116883117
+"Treated diabetes","Medicine_Type","Insulin and pills",30,616,4.87012987012987
+"Treated diabetes","Medicine_Type","Other injections",0,616,0
+"Treated diabetes","Medicine_Type","Missing",336,616,54.5454545454545
+"Treated diabetes","Medicine_Type","Unrecognized",0,616,0
+"Treated diabetes","Insulin_Medication","No",493,616,80.0324675324675
+"Treated diabetes","Insulin_Medication","Yes",121,616,19.6428571428571
+"Treated diabetes","Insulin_Medication","Missing",2,616,0.324675324675325
+"Treated diabetes","Insulin_Medication","Unrecognized",0,616,0
+"Treated diabetes","Biguanide_Medication","No",184,616,29.8701298701299
+"Treated diabetes","Biguanide_Medication","Yes",430,616,69.8051948051948
+"Treated diabetes","Biguanide_Medication","Missing",2,616,0.324675324675325
+"Treated diabetes","Biguanide_Medication","Unrecognized",0,616,0
+"Treated diabetes","Smoking","Never",263,616,42.6948051948052
+"Treated diabetes","Smoking","Former",316,616,51.2987012987013
+"Treated diabetes","Smoking","Current",37,616,6.00649350649351
+"Treated diabetes","Smoking","Missing",0,616,0
+"Treated diabetes","Smoking","Unrecognized",0,616,0
+"Treated diabetes","Undetectable_Albumin","Undetectable albumin",3,616,0.487012987012987
+"Treated diabetes","Undetectable_Albumin","Missing",613,616,99.512987012987
+"Treated diabetes","Undetectable_Albumin","Unrecognized",0,616,0
+"Treated diabetes","Kidney_Disease","No",553,616,89.7727272727273
+"Treated diabetes","Kidney_Disease","Yes",55,616,8.92857142857143
+"Treated diabetes","Kidney_Disease","Don't know",6,616,0.974025974025974
+"Treated diabetes","Kidney_Disease","Missing",2,616,0.324675324675325
+"Treated diabetes","Kidney_Disease","Unrecognized",0,616,0
+"Treated diabetes","Age_Group","<55",0,616,0
+"Treated diabetes","Age_Group","55-64",77,616,12.5
+"Treated diabetes","Age_Group","65-74",272,616,44.1558441558442
+"Treated diabetes","Age_Group","75-84",200,616,32.4675324675325
+"Treated diabetes","Age_Group","85+",67,616,10.8766233766234
+"Treated diabetes","Age_Group","Missing",0,616,0
+"Missing","Sex","Female",88,138,63.768115942029
+"Missing","Sex","Male",50,138,36.231884057971
+"Missing","Sex","Missing",0,138,0
+"Missing","Sex","Unrecognized",0,138,0
+"Missing","Race","White",43,138,31.1594202898551
+"Missing","Race","Chinese",28,138,20.2898550724638
+"Missing","Race","Black",51,138,36.9565217391304
+"Missing","Race","Hispanic/Latino",16,138,11.5942028985507
+"Missing","Race","Missing",0,138,0
+"Missing","Race","Unrecognized",0,138,0
+"Missing","BMI_Category","Normal",47,138,34.0579710144928
+"Missing","BMI_Category","Grade 1 overweight",51,138,36.9565217391304
+"Missing","BMI_Category","Grade 2 overweight",31,138,22.463768115942
+"Missing","BMI_Category","Grade 3 overweight",3,138,2.17391304347826
+"Missing","BMI_Category","Missing",6,138,4.34782608695652
+"Missing","BMI_Category","Unrecognized",0,138,0
+"Missing","Fasting_Sample","Less than 8 hours",1,138,0.72463768115942
+"Missing","Fasting_Sample","At least 8 hours",10,138,7.2463768115942
+"Missing","Fasting_Sample","Missing",127,138,92.0289855072464
+"Missing","Fasting_Sample","Unrecognized",0,138,0
+"Missing","Diabetes_Status","Normal",0,138,0
+"Missing","Diabetes_Status","IFG",0,138,0
+"Missing","Diabetes_Status","Untreated diabetes",0,138,0
+"Missing","Diabetes_Status","Treated diabetes",0,138,0
+"Missing","Diabetes_Status","Missing",138,138,100
+"Missing","Diabetes_Status","Unrecognized",0,138,0
+"Missing","Diabetes_Binary_Source","Normal or IFG",0,138,0
+"Missing","Diabetes_Binary_Source","Diabetes",0,138,0
+"Missing","Diabetes_Binary_Source","Missing",138,138,100
+"Missing","Diabetes_Binary_Source","Unrecognized",0,138,0
+"Missing","Self_Reported_Diabetes","No",100,138,72.463768115942
+"Missing","Self_Reported_Diabetes","Yes",17,138,12.3188405797101
+"Missing","Self_Reported_Diabetes","Don't know",1,138,0.72463768115942
+"Missing","Self_Reported_Diabetes","Missing",20,138,14.4927536231884
+"Missing","Self_Reported_Diabetes","Unrecognized",0,138,0
+"Missing","Diabetes_Medicine","No",1,138,0.72463768115942
+"Missing","Diabetes_Medicine","Yes",14,138,10.1449275362319
+"Missing","Diabetes_Medicine","Unsure",1,138,0.72463768115942
+"Missing","Diabetes_Medicine","Missing",122,138,88.4057971014493
+"Missing","Diabetes_Medicine","Unrecognized",0,138,0
+"Missing","Medicine_Type","Pills",2,138,1.44927536231884
+"Missing","Medicine_Type","Insulin",11,138,7.97101449275362
+"Missing","Medicine_Type","Insulin and pills",1,138,0.72463768115942
+"Missing","Medicine_Type","Other injections",0,138,0
+"Missing","Medicine_Type","Missing",124,138,89.8550724637681
+"Missing","Medicine_Type","Unrecognized",0,138,0
+"Missing","Insulin_Medication","No",128,138,92.7536231884058
+"Missing","Insulin_Medication","Yes",3,138,2.17391304347826
+"Missing","Insulin_Medication","Missing",7,138,5.07246376811594
+"Missing","Insulin_Medication","Unrecognized",0,138,0
+"Missing","Biguanide_Medication","No",119,138,86.231884057971
+"Missing","Biguanide_Medication","Yes",12,138,8.69565217391304
+"Missing","Biguanide_Medication","Missing",7,138,5.07246376811594
+"Missing","Biguanide_Medication","Unrecognized",0,138,0
+"Missing","Smoking","Never",71,138,51.4492753623188
+"Missing","Smoking","Former",56,138,40.5797101449275
+"Missing","Smoking","Current",11,138,7.97101449275362
+"Missing","Smoking","Missing",0,138,0
+"Missing","Smoking","Unrecognized",0,138,0
+"Missing","Undetectable_Albumin","Undetectable albumin",1,138,0.72463768115942
+"Missing","Undetectable_Albumin","Missing",137,138,99.2753623188406
+"Missing","Undetectable_Albumin","Unrecognized",0,138,0
+"Missing","Kidney_Disease","No",126,138,91.304347826087
+"Missing","Kidney_Disease","Yes",11,138,7.97101449275362
+"Missing","Kidney_Disease","Don't know",0,138,0
+"Missing","Kidney_Disease","Missing",1,138,0.72463768115942
+"Missing","Kidney_Disease","Unrecognized",0,138,0
+"Missing","Age_Group","<55",0,138,0
+"Missing","Age_Group","55-64",10,138,7.2463768115942
+"Missing","Age_Group","65-74",37,138,26.8115942028986
+"Missing","Age_Group","75-84",47,138,34.0579710144928
+"Missing","Age_Group","85+",44,138,31.8840579710145
+"Missing","Age_Group","Missing",0,138,0
+"Unrecognized","Sex","Female",0,0,NA
+"Unrecognized","Sex","Male",0,0,NA
+"Unrecognized","Sex","Missing",0,0,NA
+"Unrecognized","Sex","Unrecognized",0,0,NA
+"Unrecognized","Race","White",0,0,NA
+"Unrecognized","Race","Chinese",0,0,NA
+"Unrecognized","Race","Black",0,0,NA
+"Unrecognized","Race","Hispanic/Latino",0,0,NA
+"Unrecognized","Race","Missing",0,0,NA
+"Unrecognized","Race","Unrecognized",0,0,NA
+"Unrecognized","BMI_Category","Normal",0,0,NA
+"Unrecognized","BMI_Category","Grade 1 overweight",0,0,NA
+"Unrecognized","BMI_Category","Grade 2 overweight",0,0,NA
+"Unrecognized","BMI_Category","Grade 3 overweight",0,0,NA
+"Unrecognized","BMI_Category","Missing",0,0,NA
+"Unrecognized","BMI_Category","Unrecognized",0,0,NA
+"Unrecognized","Fasting_Sample","Less than 8 hours",0,0,NA
+"Unrecognized","Fasting_Sample","At least 8 hours",0,0,NA
+"Unrecognized","Fasting_Sample","Missing",0,0,NA
+"Unrecognized","Fasting_Sample","Unrecognized",0,0,NA
+"Unrecognized","Diabetes_Status","Normal",0,0,NA
+"Unrecognized","Diabetes_Status","IFG",0,0,NA
+"Unrecognized","Diabetes_Status","Untreated diabetes",0,0,NA
+"Unrecognized","Diabetes_Status","Treated diabetes",0,0,NA
+"Unrecognized","Diabetes_Status","Missing",0,0,NA
+"Unrecognized","Diabetes_Status","Unrecognized",0,0,NA
+"Unrecognized","Diabetes_Binary_Source","Normal or IFG",0,0,NA
+"Unrecognized","Diabetes_Binary_Source","Diabetes",0,0,NA
+"Unrecognized","Diabetes_Binary_Source","Missing",0,0,NA
+"Unrecognized","Diabetes_Binary_Source","Unrecognized",0,0,NA
+"Unrecognized","Self_Reported_Diabetes","No",0,0,NA
+"Unrecognized","Self_Reported_Diabetes","Yes",0,0,NA
+"Unrecognized","Self_Reported_Diabetes","Don't know",0,0,NA
+"Unrecognized","Self_Reported_Diabetes","Missing",0,0,NA
+"Unrecognized","Self_Reported_Diabetes","Unrecognized",0,0,NA
+"Unrecognized","Diabetes_Medicine","No",0,0,NA
+"Unrecognized","Diabetes_Medicine","Yes",0,0,NA
+"Unrecognized","Diabetes_Medicine","Unsure",0,0,NA
+"Unrecognized","Diabetes_Medicine","Missing",0,0,NA
+"Unrecognized","Diabetes_Medicine","Unrecognized",0,0,NA
+"Unrecognized","Medicine_Type","Pills",0,0,NA
+"Unrecognized","Medicine_Type","Insulin",0,0,NA
+"Unrecognized","Medicine_Type","Insulin and pills",0,0,NA
+"Unrecognized","Medicine_Type","Other injections",0,0,NA
+"Unrecognized","Medicine_Type","Missing",0,0,NA
+"Unrecognized","Medicine_Type","Unrecognized",0,0,NA
+"Unrecognized","Insulin_Medication","No",0,0,NA
+"Unrecognized","Insulin_Medication","Yes",0,0,NA
+"Unrecognized","Insulin_Medication","Missing",0,0,NA
+"Unrecognized","Insulin_Medication","Unrecognized",0,0,NA
+"Unrecognized","Biguanide_Medication","No",0,0,NA
+"Unrecognized","Biguanide_Medication","Yes",0,0,NA
+"Unrecognized","Biguanide_Medication","Missing",0,0,NA
+"Unrecognized","Biguanide_Medication","Unrecognized",0,0,NA
+"Unrecognized","Smoking","Never",0,0,NA
+"Unrecognized","Smoking","Former",0,0,NA
+"Unrecognized","Smoking","Current",0,0,NA
+"Unrecognized","Smoking","Missing",0,0,NA
+"Unrecognized","Smoking","Unrecognized",0,0,NA
+"Unrecognized","Undetectable_Albumin","Undetectable albumin",0,0,NA
+"Unrecognized","Undetectable_Albumin","Missing",0,0,NA
+"Unrecognized","Undetectable_Albumin","Unrecognized",0,0,NA
+"Unrecognized","Kidney_Disease","No",0,0,NA
+"Unrecognized","Kidney_Disease","Yes",0,0,NA
+"Unrecognized","Kidney_Disease","Don't know",0,0,NA
+"Unrecognized","Kidney_Disease","Missing",0,0,NA
+"Unrecognized","Kidney_Disease","Unrecognized",0,0,NA
+"Unrecognized","Age_Group","<55",0,0,NA
+"Unrecognized","Age_Group","55-64",0,0,NA
+"Unrecognized","Age_Group","65-74",0,0,NA
+"Unrecognized","Age_Group","75-84",0,0,NA
+"Unrecognized","Age_Group","85+",0,0,NA
+"Unrecognized","Age_Group","Missing",0,0,NA

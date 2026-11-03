@@ -1,0 +1,4 @@
+"albumin_flag","n_records","n","mean","sd","min","q1","median","q3","max","iqr","iqr_outliers"
+"Undetectable albumin",23,0,NA,NA,NA,NA,NA,NA,NA,NA,NA
+"Missing",3112,2679,53.0688316536021,317.435154890977,0.1,3.1,6.2,18.9,9448.8,15.8,389
+"Unrecognized",0,0,NA,NA,NA,NA,NA,NA,NA,NA,NA

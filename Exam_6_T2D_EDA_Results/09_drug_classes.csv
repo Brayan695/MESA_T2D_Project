@@ -1,0 +1,49 @@
+"medication","diabetes_classification","response","n","denominator_first_variable","row_percent"
+"Insulin_Medication","Normal","No",1555,1563,99.488163787588
+"Insulin_Medication","IFG","No",697,700,99.5714285714286
+"Insulin_Medication","Untreated diabetes","No",118,118,100
+"Insulin_Medication","Treated diabetes","No",493,616,80.0324675324675
+"Insulin_Medication","Missing","No",128,138,92.7536231884058
+"Insulin_Medication","Unrecognized","No",0,0,NA
+"Insulin_Medication","Normal","Yes",0,1563,0
+"Insulin_Medication","IFG","Yes",0,700,0
+"Insulin_Medication","Untreated diabetes","Yes",0,118,0
+"Insulin_Medication","Treated diabetes","Yes",121,616,19.6428571428571
+"Insulin_Medication","Missing","Yes",3,138,2.17391304347826
+"Insulin_Medication","Unrecognized","Yes",0,0,NA
+"Insulin_Medication","Normal","Missing",8,1563,0.511836212412028
+"Insulin_Medication","IFG","Missing",3,700,0.428571428571429
+"Insulin_Medication","Untreated diabetes","Missing",0,118,0
+"Insulin_Medication","Treated diabetes","Missing",2,616,0.324675324675325
+"Insulin_Medication","Missing","Missing",7,138,5.07246376811594
+"Insulin_Medication","Unrecognized","Missing",0,0,NA
+"Insulin_Medication","Normal","Unrecognized",0,1563,0
+"Insulin_Medication","IFG","Unrecognized",0,700,0
+"Insulin_Medication","Untreated diabetes","Unrecognized",0,118,0
+"Insulin_Medication","Treated diabetes","Unrecognized",0,616,0
+"Insulin_Medication","Missing","Unrecognized",0,138,0
+"Insulin_Medication","Unrecognized","Unrecognized",0,0,NA
+"Biguanide_Medication","Normal","No",1555,1563,99.488163787588
+"Biguanide_Medication","IFG","No",697,700,99.5714285714286
+"Biguanide_Medication","Untreated diabetes","No",118,118,100
+"Biguanide_Medication","Treated diabetes","No",184,616,29.8701298701299
+"Biguanide_Medication","Missing","No",119,138,86.231884057971
+"Biguanide_Medication","Unrecognized","No",0,0,NA
+"Biguanide_Medication","Normal","Yes",0,1563,0
+"Biguanide_Medication","IFG","Yes",0,700,0
+"Biguanide_Medication","Untreated diabetes","Yes",0,118,0
+"Biguanide_Medication","Treated diabetes","Yes",430,616,69.8051948051948
+"Biguanide_Medication","Missing","Yes",12,138,8.69565217391304
+"Biguanide_Medication","Unrecognized","Yes",0,0,NA
+"Biguanide_Medication","Normal","Missing",8,1563,0.511836212412028
+"Biguanide_Medication","IFG","Missing",3,700,0.428571428571429
+"Biguanide_Medication","Untreated diabetes","Missing",0,118,0
+"Biguanide_Medication","Treated diabetes","Missing",2,616,0.324675324675325
+"Biguanide_Medication","Missing","Missing",7,138,5.07246376811594
+"Biguanide_Medication","Unrecognized","Missing",0,0,NA
+"Biguanide_Medication","Normal","Unrecognized",0,1563,0
+"Biguanide_Medication","IFG","Unrecognized",0,700,0
+"Biguanide_Medication","Untreated diabetes","Unrecognized",0,118,0
+"Biguanide_Medication","Treated diabetes","Unrecognized",0,616,0
+"Biguanide_Medication","Missing","Unrecognized",0,138,0
+"Biguanide_Medication","Unrecognized","Unrecognized",0,0,NA

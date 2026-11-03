@@ -1,0 +1,31 @@
+"diabetes_classification","self_report","n","denominator_first_variable","row_percent"
+"Normal","No",1500,1563,95.9692898272553
+"IFG","No",623,700,89
+"Untreated diabetes","No",76,118,64.406779661017
+"Treated diabetes","No",25,616,4.05844155844156
+"Missing","No",100,138,72.463768115942
+"Unrecognized","No",0,0,NA
+"Normal","Yes",19,1563,1.21561100447857
+"IFG","Yes",24,700,3.42857142857143
+"Untreated diabetes","Yes",19,118,16.1016949152542
+"Treated diabetes","Yes",291,616,47.2402597402597
+"Missing","Yes",17,138,12.3188405797101
+"Unrecognized","Yes",0,0,NA
+"Normal","Don't know",1,1563,0.0639795265515035
+"IFG","Don't know",4,700,0.571428571428571
+"Untreated diabetes","Don't know",3,118,2.54237288135593
+"Treated diabetes","Don't know",3,616,0.487012987012987
+"Missing","Don't know",1,138,0.72463768115942
+"Unrecognized","Don't know",0,0,NA
+"Normal","Missing",43,1563,2.75111964171465
+"IFG","Missing",49,700,7
+"Untreated diabetes","Missing",20,118,16.9491525423729
+"Treated diabetes","Missing",297,616,48.2142857142857
+"Missing","Missing",20,138,14.4927536231884
+"Unrecognized","Missing",0,0,NA
+"Normal","Unrecognized",0,1563,0
+"IFG","Unrecognized",0,700,0
+"Untreated diabetes","Unrecognized",0,118,0
+"Treated diabetes","Unrecognized",0,616,0
+"Missing","Unrecognized",0,138,0
+"Unrecognized","Unrecognized",0,0,NA
