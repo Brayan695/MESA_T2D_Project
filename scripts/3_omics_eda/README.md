@@ -18,13 +18,13 @@ row-level values leave R.
 Whole pipeline (from the project folder, where the MESA data folders are):
 
 ```bash
-Rscript eda/omics_eda/run_all.R . eda/output
+Rscript scripts/3_omics_eda/run_all.R data output/omics_eda
 ```
 
 One section on its own (it loads the data itself if needed):
 
 ```bash
-Rscript eda/omics_eda/4_technical_factors.R . eda/output
+Rscript scripts/3_omics_eda/4_technical_factors.R data output/omics_eda
 ```
 
 Each section writes its own `summary/<section>.txt`; `run_all.R` joins them into `eda_summary.txt`.

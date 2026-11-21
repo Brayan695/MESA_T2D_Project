@@ -1,7 +1,7 @@
 # Runs Step 1 (molecule selection) in order and joins the step summaries into one file.
 #
-# usage: Rscript step1/molecule_selection/run_all.R <project folder> <output folder>
-#        e.g. Rscript step1/molecule_selection/run_all.R . step1/output
+# usage: Rscript scripts/4_molecule_selection/run_all.R <data folder> <output folder>
+#        e.g. Rscript scripts/4_molecule_selection/run_all.R data output/molecule_selection
 
 here <- local({ f <- grep("^--file=", commandArgs(), value = TRUE); if (length(f)) dirname(sub("^--file=", "", f[1])) else "." })
 source(file.path(here, "load.R"))                      # setup + data + molecule sets (writes summary/0_overview.txt)

@@ -21,13 +21,13 @@ participant-level data leave R.
 Whole pipeline (from the project folder; the fits take about a minute on 8 cores):
 
 ```bash
-Rscript step1/molecule_selection/run_all.R . step1/output
+Rscript scripts/4_molecule_selection/run_all.R data output/molecule_selection
 ```
 
 Steps 4 and 5 can be rerun on their own from the saved results, without refitting:
 
 ```bash
-Rscript step1/molecule_selection/5_figures.R . step1/output
+Rscript scripts/4_molecule_selection/5_figures.R data output/molecule_selection
 ```
 
 Steps 1 to 3 run on their own too; each loads what it needs first.

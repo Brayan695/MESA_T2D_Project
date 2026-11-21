@@ -7,9 +7,9 @@ safe_percent <- function(count, denominator) {
   return(percentage)
 }
 
-data_dir <- "/Users/mugeng/Desktop/Study/MSTAT/Code/STAT 555"
+data_dir <- "data"   # run from the project folder
 data_file <- file.path(data_dir, "SHARe_MesaExam6Main_DS.txt")
-output_dir <- file.path(data_dir, "Exam_6_T2D_EDA_Results")
+output_dir <- file.path("output", "metadata_eda", "Exam_6_T2D_EDA_Results")
 
 columns <- c(
   ID = "subject_id",

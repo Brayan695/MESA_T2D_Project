@@ -11,7 +11,7 @@ here <- local({ f <- grep("^--file=", commandArgs(), value = TRUE); if (length(f
 if (!exists("EDA_SETUP")) source(file.path(here, "setup.R"))
 
 # ------------------------------------------------------------------ raw files
-e1 <- fread(file.path(root, "SHARe_MesaExam1Main", "SHARe_MesaExam1Main_DS.txt"), na.strings = c("NA", ""),
+e1 <- fread(in_root("SHARe_MesaExam1Main", "SHARe_MesaExam1Main_DS.txt"), na.strings = c("NA", ""),
             select = c("subject_id", "dm031c", "dmtype1c", "site1c", "age1c", "sex1", "race1c"))
 e1[, population := fifelse(dm031c %in% 0:1, "discovery",
                            fifelse(dm031c %in% 2:3 & (is.na(dmtype1c) | dmtype1c != 1), "application", "other"))]
@@ -26,7 +26,7 @@ metab <- list()
 info <- list()
 sinfo <- list()
 for (m in METHODS) {
-  d <- file.path(root, "MesaMetabolomics_PilotX01_Exam1", paste0("MesaMetabolomics_PilotX01_", m, "_E1"))
+  d <- in_root("MesaMetabolomics_PilotX01_Exam1", paste0("MesaMetabolomics_PilotX01_", m, "_E1"))
   si <- fread(Sys.glob(file.path(d, "*SampleInfo*")), colClasses = list(character = "TOM_ID"))
   f <- Sys.glob(file.path(d, "*_Data_*"))
   scols <- intersect(names(fread(f, nrows = 0)), si$TOM_ID)    # sample columns are TOM_IDs

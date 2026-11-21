@@ -1,4 +1,4 @@
-# Step 1 molecule selection, data: reads the Exam 1, 5 and 6 clinical files and the omics (exactly as eda/omics_eda/load.R
+# Step 1 molecule selection, data: reads the Exam 1, 5 and 6 clinical files and the omics (exactly as scripts/3_omics_eda/load.R
 # does), then defines the molecule sets on the EDA population: proteins = the complete ones; metabolites = named, no
 # internal standards, measured in all three projects.
 #
@@ -8,7 +8,7 @@ here <- local({ f <- grep("^--file=", commandArgs(), value = TRUE); if (length(f
 if (!exists("S1_SETUP")) source(file.path(here, "setup.R"))
 
 # ------------------------------------------------------------------ clinical data
-share <- function(key, cols) fread(file.path(root, paste0("SHARe_Mesa", key), paste0("SHARe_Mesa", key, "_DS.txt")),
+share <- function(key, cols) fread(in_root(paste0("SHARe_Mesa", key), paste0("SHARe_Mesa", key, "_DS.txt")),
                                    na.strings = c("NA", ""), select = c("subject_id", cols))
 e1 <- share("Exam1Main", c("dm031c", "dmtype1c", "site1c", "age1c", "sex1", "race1c", "bmi1c"))
 e5 <- share("Exam5Main", c("dm035c", "insln5c", "ohga5c", "e15dyc"))
@@ -25,7 +25,7 @@ metab <- list()
 info <- list()
 sinfo <- list()
 for (m in METHODS) {
-  d <- file.path(root, "MesaMetabolomics_PilotX01_Exam1", paste0("MesaMetabolomics_PilotX01_", m, "_E1"))
+  d <- in_root("MesaMetabolomics_PilotX01_Exam1", paste0("MesaMetabolomics_PilotX01_", m, "_E1"))
   si <- fread(Sys.glob(file.path(d, "*SampleInfo*")), colClasses = list(character = "TOM_ID"))
   f <- Sys.glob(file.path(d, "*_Data_*"))
   scols <- intersect(names(fread(f, nrows = 0)), si$TOM_ID)    # sample columns are TOM_IDs

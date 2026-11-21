@@ -16,10 +16,10 @@ autoscale = TRUE
 
 # Load Data -----
 
-raw = read_tsv("./MESA Datasets/MesaMetabolomics_PilotX01_Amide_Neg_E1/MesaMetabolomics_PilotX01_AmideNegE1_Data_20251010.txt")
-raw_sample = read_tsv("./MESA Datasets/MesaMetabolomics_PilotX01_Amide_Neg_E1/MesaMetabolomics_PilotX01_AmideNegE1_SampleInfo_20251010.txt")
-raw_T2D_subjects = read_csv("./Exam_1_Patient_Outcomes_T2D_Only.csv")
-raw_T2D_subjects_2022 = read_csv("./Thru_Year_2022_Patient_Outcomes_T2D_Only.csv")
+raw = read_tsv("./data/MesaMetabolomics_PilotX01_Amide_Neg_E1/MesaMetabolomics_PilotX01_AmideNegE1_Data_20251010.txt")
+raw_sample = read_tsv("./data/MesaMetabolomics_PilotX01_Amide_Neg_E1/MesaMetabolomics_PilotX01_AmideNegE1_SampleInfo_20251010.txt")
+raw_T2D_subjects = read_csv("./output/patient_outcomes/Exam_1_Patient_Outcomes_T2D_Only.csv")
+raw_T2D_subjects_2022 = read_csv("./output/patient_outcomes/Thru_Year_2022_Patient_Outcomes_T2D_Only.csv")
 
 # Step 1: T2D subject IDs from the outcomes file
 t2d_ids = unique(trimws(as.character(raw_T2D_subjects$`SHARE ID NUMBER`)))

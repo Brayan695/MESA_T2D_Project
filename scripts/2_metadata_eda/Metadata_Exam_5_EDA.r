@@ -7,60 +7,55 @@ safe_percent <- function(count, denominator) {
   return(percentage)
 }
 
-data_dir <- "/Users/mugeng/Desktop/Study/MSTAT/Code/STAT 555"
-data_file <- file.path(data_dir, "SHARe_MesaExam1Main_DS.txt")
-output_dir <- file.path(data_dir, "Exam_1_T2D_EDA_Results")
+data_dir <- "data"   # run from the project folder
+output_dir <- file.path("output", "metadata_eda", "Exam_5_T2D_EDA_Results")
+data_file <- file.path(data_dir, "SHARe_MesaExam5Main_DS.txt")
 
 columns <- c(
   ID = "subject_id",
   Sex = "sex1",
   Race = "race1c",
-  Site = "site1c",
-  Age = "age1c",
-  Diabetes_Status = "dm031c",
-  Diabetes_Type = "dmtype1c",
-  Self_Reported_Diabetes = "diabet1",
-  Diabetes_Meds_History = "diabhx1",
-  Medication_Type_History = "dbhxtyp1",
-  Pregnancy_Only_Diabetes = "dbpreg1",
-  Diabetes_Meds_Assay = "diabins1",
-  Insulin_Use = "insln1c",
-  Oral_Drug_Use = "ohga1c",
-  Smoking = "cig1c",
-  BMI = "bmi1c",
-  Waist = "waistcm1",
-  SBP = "sbp1c",
-  DBP = "dbp1c",
-  Glucose = "glucos1c",
-  Insulin = "inslnr1t",
-  HOMA_IR = "homair1c",
-  Insulin_Missing_Flag = "insul1m",
-  Triglycerides = "trig1",
-  HDL = "hdl1",
-  LDL = "ldl1",
-  Cholesterol = "chol1",
-  Creatinine = "creatin1t",
-  eGFR = "egfrnrbcr1t",
-  UACR = "ualbcre1"
+  Age = "age5c",
+  Diabetes_Status = "dm035c",
+  Diabetes_Binary = "dm035t",
+  Diabetes_Without_IFG = "dm035t2",
+  BMI = "bmi5c",
+  Waist = "waistcm5",
+  Glucose = "glucose5",
+  HbA1c = "hba1c5",
+  Insulin = "insulin5",
+  Triglycerides = "trig5",
+  HDL = "hdl5",
+  SBP = "sbp5c",
+  DBP = "dbp5c",
+  UACR = "ualbcre5",
+  Reported_Since_Last_Visit = "diab5",
+  Reported_Medication = "diabhx5",
+  Reported_Medication_Type = "dbhxtyp5",
+  Phlebotomy_Diabetes_Medication = "diabins5",
+  Insulin_Medication = "insln5c",
+  Biguanide_Medication = "bgnd5c",
+  Smoking = "cig5c",
+  Physical_Activity = "pamvcm5c"
 )
 
-header_data <- read.delim(
-  data_file,
-  nrows = 0,
-  sep = "\t",
-  check.names = FALSE,
-  quote = "",
-  comment.char = "",
-  fileEncoding = "UTF-8-BOM"
+header <- names(
+  read.delim(
+    file = data_file,
+    nrows = 0,
+    check.names = FALSE,
+    quote = "",
+    comment.char = "",
+    fileEncoding = "UTF-8-BOM"
+  )
 )
-header <- names(header_data)
-column_types <- rep("NULL", length(header))
-column_types[header %in% unname(columns)] <- "character"
+
+column_classes <- rep("NULL", length(header))
+column_classes[header %in% unname(columns)] <- "character"
 
 raw <- read.delim(
-  data_file,
-  sep = "\t",
-  colClasses = column_types,
+  file = data_file,
+  colClasses = column_classes,
   check.names = FALSE,
   quote = "",
   comment.char = "",
@@ -69,6 +64,7 @@ raw <- read.delim(
   fill = FALSE,
   fileEncoding = "UTF-8-BOM"
 )
+
 raw <- raw[, unname(columns), drop = FALSE]
 names(raw) <- names(columns)
 
@@ -78,153 +74,173 @@ for (variable in names(raw)) {
   raw[[variable]] <- values
 }
 
-label_category <- function(values, labels) {
-  matched_codes <- match(values, names(labels))
-  result <- unname(labels[matched_codes])
-  result[!is.na(values) & is.na(result)] <- "Unrecognized"
-  result[is.na(values)] <- "Missing"
-  
-  result <- factor(
-    result,
-    levels = c(unname(labels), "Missing", "Unrecognized")
-  )
-  return(result)
-}
-
-yes_no <- c("0" = "No", "1" = "Yes")
-yes_no_unknown <- c(yes_no, "9" = "Don't know")
-
-category_codes <- list(
-  Sex = c("0" = "Female", "1" = "Male"),
-  Race = c(
-    "1" = "White",
-    "2" = "Chinese",
-    "3" = "Black",
-    "4" = "Hispanic/Latino"
-  ),
-  Site = c(
-    "3" = "WFU",
-    "4" = "COL",
-    "5" = "JHU",
-    "6" = "UMN",
-    "7" = "NWU",
-    "8" = "UCLA"
-  ),
-  Diabetes_Status = c(
-    "0" = "Normal",
-    "1" = "IFG",
-    "2" = "Untreated diabetes",
-    "3" = "Treated diabetes"
-  ),
-  Diabetes_Type = c("1" = "Type 1", "2" = "Type 2"),
-  Self_Reported_Diabetes = yes_no_unknown,
-  Diabetes_Meds_History = yes_no,
-  Medication_Type_History = c("1" = "Insulin", "2" = "Pills"),
-  Pregnancy_Only_Diabetes = yes_no_unknown,
-  Diabetes_Meds_Assay = c(yes_no, "9" = "Unknown"),
-  Insulin_Use = yes_no,
-  Oral_Drug_Use = yes_no,
-  Smoking = c("0" = "Never", "1" = "Former", "2" = "Current"),
-  Insulin_Missing_Flag = c("-333" = "Below measurement limit")
-)
-
-numeric_vars <- setdiff(names(raw), c("ID", names(category_codes)))
 data <- raw
 
-for (variable in names(category_codes)) {
-  data[[variable]] <- label_category(raw[[variable]], category_codes[[variable]])
+label_category <- function(x, codes, labels) {
+  result <- as.character(
+    factor(x, levels = codes, labels = labels)
+  )
+  result[is.na(result) & !is.na(x)] <- "Unrecognized"
+  result[is.na(x)] <- "Missing"
+  
+  factor(
+    result,
+    levels = unique(c(labels, "Missing", "Unrecognized"))
+  )
 }
 
-numeric_audit <- data.frame()
-positive_variables <- c("Age", "BMI", "Waist", "SBP", "DBP", "Glucose", "Creatinine")
+category_spec <- list(
+  Sex = list(
+    codes = c("0", "1"),
+    labels = c("Female", "Male")
+  ),
+  Race = list(
+    codes = c("1", "2", "3", "4"),
+    labels = c("White", "Chinese", "Black", "Hispanic/Latino")
+  ),
+  Diabetes_Status = list(
+    codes = c("0", "1", "2", "3"),
+    labels = c("Normal", "IFG", "Untreated diabetes", "Treated diabetes")
+  ),
+  Diabetes_Binary = list(
+    codes = c("0", "1"),
+    labels = c("Normal or IFG", "Diabetes")
+  ),
+  Diabetes_Without_IFG = list(
+    codes = c("0", "1"),
+    labels = c("Normal", "Diabetes")
+  ),
+  Reported_Since_Last_Visit = list(
+    codes = c("0", "1", "9"),
+    labels = c("No", "Yes", "Unknown")
+  ),
+  Reported_Medication = list(
+    codes = c("1", "2", "9"),
+    labels = c("Yes", "No", "Unknown")
+  ),
+  Reported_Medication_Type = list(
+    codes = c("1", "2", "3", "4"),
+    labels = c("Pills", "Insulin", "Insulin and pills", "Other injections")
+  ),
+  Phlebotomy_Diabetes_Medication = list(
+    codes = c("0", "1", "9"),
+    labels = c("No", "Yes", "Unknown")
+  ),
+  Insulin_Medication = list(
+    codes = c("0", "1"),
+    labels = c("No", "Yes")
+  ),
+  Biguanide_Medication = list(
+    codes = c("0", "1"),
+    labels = c("No", "Yes")
+  ),
+  Smoking = list(
+    codes = c("0", "1", "2"),
+    labels = c("Never", "Former", "Current")
+  )
+)
+
+for (variable in names(category_spec)) {
+  data[[variable]] <- label_category(
+    x = raw[[variable]],
+    codes = category_spec[[variable]]$codes,
+    labels = category_spec[[variable]]$labels
+  )
+}
+
+category_vars <- names(category_spec)
+
+numeric_vars <- c(
+  "Age", "BMI", "Waist", "Glucose", "HbA1c", "Insulin",
+  "Triglycerides", "HDL", "SBP", "DBP", "UACR", "Physical_Activity"
+)
+
+numeric_parse_invalid <- setNames(
+  integer(length(numeric_vars)),
+  numeric_vars
+)
+
+numeric_domain_invalid <- setNames(
+  integer(length(numeric_vars)),
+  numeric_vars
+)
+
+positive_variables <- c(
+  "Age", "BMI", "Waist", "Glucose", "HbA1c",
+  "Triglycerides", "HDL", "SBP", "DBP"
+)
 
 for (variable in numeric_vars) {
   values <- suppressWarnings(as.numeric(raw[[variable]]))
   conversion_invalid <- !is.na(raw[[variable]]) & !is.finite(values)
-  range_invalid <- is.finite(values) & values < 0
+  domain_invalid <- is.finite(values) & values < 0
   
   if (variable %in% positive_variables) {
-    range_invalid <- range_invalid | (is.finite(values) & values == 0)
+    domain_invalid <- domain_invalid | (is.finite(values) & values == 0)
   }
   
-  audit_row <- data.frame(
-    variable = variable,
-    conversion_or_nonfinite = sum(conversion_invalid),
-    domain_invalid = sum(range_invalid)
-  )
-  numeric_audit <- rbind(numeric_audit, audit_row)
+  numeric_parse_invalid[variable] <- sum(conversion_invalid)
+  numeric_domain_invalid[variable] <- sum(domain_invalid)
   
-  invalid_values <- conversion_invalid | range_invalid | !is.finite(values)
-  values[invalid_values] <- NA_real_
+  values[conversion_invalid | domain_invalid | !is.finite(values)] <- NA_real_
   data[[variable]] <- values
 }
 
-diabetes_status <- raw$Diabetes_Status
-diabetes_type <- raw$Diabetes_Type
-analysis_group <- rep("Unclassified", nrow(data))
-
-normal_rows <- diabetes_status %in% "0" & is.na(diabetes_type)
-ifg_rows <- diabetes_status %in% "1" & is.na(diabetes_type)
-diabetes_rows <- diabetes_status %in% c("2", "3")
-type2_rows <- diabetes_rows & diabetes_type %in% "2"
-type1_rows <- diabetes_rows & diabetes_type %in% "1"
-missing_type_rows <- diabetes_rows & is.na(diabetes_type)
-discordant_rows <- diabetes_status %in% c("0", "1") &
-  diabetes_type %in% c("1", "2")
-
-analysis_group[normal_rows] <- "Normal"
-analysis_group[ifg_rows] <- "IFG"
-analysis_group[type2_rows] <- "Type 2 diabetes"
-analysis_group[type1_rows] <- "Type 1 diabetes"
-analysis_group[missing_type_rows] <- "Diabetes, type missing"
-analysis_group[discordant_rows] <- "Discordant status/type"
-
-data$Analysis_Group <- factor(
-  analysis_group,
-  levels = c(
-    "Normal", "IFG", "Type 2 diabetes", "Type 1 diabetes",
-    "Diabetes, type missing", "Discordant status/type", "Unclassified"
-  )
-)
-
-age_band_labels <- c("<55", "55-64", "65-74", "75+")
-data$Age_Band <- cut(
+data$Age_Group <- cut(
   data$Age,
-  breaks = c(-Inf, 55, 65, 75, Inf),
-  labels = age_band_labels,
+  breaks = c(-Inf, 55, 65, 75, 85, Inf),
+  labels = c("<55", "55-64", "65-74", "75-84", "85+"),
   right = FALSE
 )
-data$Age_Band <- label_category(
-  as.character(data$Age_Band),
-  setNames(age_band_labels, age_band_labels)
+
+age_group <- as.character(data$Age_Group)
+age_group[is.na(age_group)] <- "Missing"
+
+data$Age_Group <- factor(
+  age_group,
+  levels = c("<55", "55-64", "65-74", "75-84", "85+", "Missing")
 )
+
+diabetes_codes <- raw$Diabetes_Status
+diabetes_group_codes <- diabetes_codes
+diabetes_group_codes[diabetes_codes %in% c("0", "1")] <- "0"
+diabetes_group_codes[diabetes_codes %in% c("2", "3")] <- "1"
+
+data$Diabetes_Group <- label_category(
+  x = diabetes_group_codes,
+  codes = c("0", "1"),
+  labels = c("No diabetes (normal/IFG)", "Diabetes")
+)
+
+diabetes_levels <- category_spec$Diabetes_Status$labels
+
 
 quality <- data.frame(
   variable = names(raw),
-  source_column = unname(columns),
   missing = colSums(is.na(raw)),
   unknown = 0L,
   invalid = 0L,
+  finite_value_flag = 0L,
   row.names = NULL
 )
 
-for (row_number in seq_len(nrow(quality))) {
-  variable <- quality$variable[row_number]
+for (row_index in seq_len(nrow(quality))) {
+  variable <- quality$variable[row_index]
   
-  if (variable %in% names(category_codes)) {
-    quality$unknown[row_number] <- sum(data[[variable]] %in% c("Don't know", "Unknown"))
-    quality$invalid[row_number] <- sum(data[[variable]] == "Unrecognized")
+  if (variable %in% category_vars) {
+    quality$unknown[row_index] <- sum(data[[variable]] == "Unknown")
+    quality$invalid[row_index] <- sum(data[[variable]] == "Unrecognized")
   }
   
   if (variable %in% numeric_vars) {
-    invalid_values <- !is.na(raw[[variable]]) & is.na(data[[variable]])
-    quality$invalid[row_number] <- sum(invalid_values)
+    quality$invalid[row_index] <- numeric_parse_invalid[variable]
+    quality$finite_value_flag[row_index] <- numeric_domain_invalid[variable]
   }
 }
 
-quality$missing_percent <- 100 * quality$missing / nrow(data)
-quality$unknown_percent <- 100 * quality$unknown / nrow(data)
-quality$invalid_percent <- 100 * quality$invalid / nrow(data)
+quality$missing_percent <- safe_percent(quality$missing, nrow(data))
+quality$unknown_percent <- safe_percent(quality$unknown, nrow(data))
+quality$invalid_percent <- safe_percent(quality$invalid, nrow(data))
 
 ids <- raw$ID[!is.na(raw$ID)]
 repeated_ids <- duplicated(ids) | duplicated(ids, fromLast = TRUE)
@@ -235,13 +251,11 @@ overview <- data.frame(
     "Unique nonmissing IDs",
     "Records with missing ID",
     "Records with repeated ID",
-    "Extra repeated ID records",
+    "Extra records beyond first occurrence of ID",
     "Repeated rows across selected variables",
-    "Diabetes with missing subtype",
-    "Discordant diabetes status and type",
-    "SBP below DBP (flagged; retained)",
-    "Age outside 45-84 (flagged; retained)",
-    "Insulin below-limit flags (not automatically linked to recoded assay)"
+    "Known diabetes status",
+    "SBP below DBP",
+    "Noninteger age"
   ),
   value = c(
     nrow(data),
@@ -250,58 +264,64 @@ overview <- data.frame(
     sum(repeated_ids),
     sum(duplicated(ids)),
     sum(duplicated(raw)),
-    sum(analysis_group == "Diabetes, type missing"),
-    sum(analysis_group == "Discordant status/type"),
+    sum(diabetes_codes %in% c("0", "1", "2", "3")),
     sum(data$SBP < data$DBP, na.rm = TRUE),
-    sum(data$Age < 45 | data$Age > 84, na.rm = TRUE),
-    sum(raw$Insulin_Missing_Flag %in% "-333")
+    sum(data$Age != floor(data$Age), na.rm = TRUE)
   )
 )
 
-exam_label <- "Exam 1"
-
-data$Age_Group <- cut(
-  data$Age,
-  breaks = c(-Inf, 55, 65, 75, 85, Inf),
-  labels = c("<55", "55-64", "65-74", "75-84", "85+"),
-  right = FALSE
-)
-age_group <- as.character(data$Age_Group)
-age_group[is.na(age_group)] <- "Missing"
-data$Age_Group <- factor(
-  age_group,
-  levels = c("<55", "55-64", "65-74", "75-84", "85+", "Missing")
-)
+exam_label <- "Exam 5"
 
 main_group <- "Diabetes_Status"
 group_levels <- c("Normal", "IFG", "Untreated diabetes", "Treated diabetes")
 data$Analysis_Stratum <- data[[main_group]]
-category_vars <- unique(c(names(category_codes), "Age_Group"))
+
+category_vars <- unique(c(names(category_spec), "Age_Group"))
 strata_vars <- c("Sex", "Race", "Age_Group", "Smoking")
+
 outcome_vars <- "Diabetes_Status"
 outcome_known <- list(Diabetes_Status = group_levels)
+
 outcome_positive <- list(
   Diabetes_Status = c("Untreated diabetes", "Treated diabetes")
 )
+
 group_colors <- c(
-  "Normal" = "#0072B2",
-  "IFG" = "#E69F00",
+  Normal = "#0072B2",
+  IFG = "#E69F00",
   "Untreated diabetes" = "#D55E00",
   "Treated diabetes" = "#009E73"
 )
 
 association_data <- data
-correlation_vars <- c(
-  "Glucose", "Insulin", "BMI", "Waist", "Triglycerides",
-  "HDL", "SBP", "DBP", "UACR"
+
+correlation_vars <- intersect(
+  c(
+    "Glucose", "HbA1c", "Insulin", "BMI", "Waist",
+    "Triglycerides", "HDL", "SBP", "DBP", "UACR"
+  ),
+  numeric_vars
 )
+
 selected_pairs <- list(
+  c("Glucose", "HbA1c"),
   c("BMI", "Glucose"),
   c("Waist", "Glucose"),
   c("Glucose", "Insulin"),
   c("Triglycerides", "HDL"),
-  c("UACR", "Glucose")
+  c("UACR", "Glucose"),
+  c("UACR", "HbA1c")
 )
+
+available_pairs <- logical(length(selected_pairs))
+
+for (pair_index in seq_along(selected_pairs)) {
+  available_pairs[pair_index] <- all(
+    selected_pairs[[pair_index]] %in% correlation_vars
+  )
+}
+
+selected_pairs <- selected_pairs[available_pairs]
 binary_correlations <- FALSE
 
 dataset_overview <- overview
@@ -570,76 +590,84 @@ for (group_name in c("All", group_levels)) {
   }
 }
 
-t2d_summary <- data.frame()
-classified_groups <- c("Normal", "IFG", "Type 2 diabetes")
+recode_checks <- data.frame()
 
-for (grouping in c("Overall", "Sex", "Race", "Age_Band", "Smoking")) {
-  if (grouping == "Overall") {
-    groups <- "All"
+expected_binary <- rep(NA_character_, length(diabetes_codes))
+expected_binary[diabetes_codes %in% c("0", "1")] <- "0"
+expected_binary[diabetes_codes %in% c("2", "3")] <- "1"
+
+expected_without_ifg <- rep(NA_character_, length(diabetes_codes))
+expected_without_ifg[diabetes_codes %in% "0"] <- "0"
+expected_without_ifg[diabetes_codes %in% c("2", "3")] <- "1"
+
+for (variable in c("Diabetes_Binary", "Diabetes_Without_IFG")) {
+  if (variable == "Diabetes_Binary") {
+    expected <- expected_binary
   } else {
-    groups <- levels(data[[grouping]])
+    expected <- expected_without_ifg
   }
   
-  for (group_name in groups) {
-    if (grouping == "Overall") {
-      selected_rows <- rep(TRUE, nrow(data))
-    } else {
-      selected_rows <- data[[grouping]] == group_name
-    }
-    
-    diagnoses <- data$Analysis_Group[selected_rows]
-    known_count <- sum(diagnoses %in% classified_groups)
-    type2_count <- sum(diagnoses == "Type 2 diabetes")
-    type1_count <- sum(diagnoses == "Type 1 diabetes")
-    unresolved_count <- sum(
-      !diagnoses %in% c(classified_groups, "Type 1 diabetes")
+  eligible <- !is.na(expected)
+  observed_valid <- raw[[variable]] %in% c("0", "1")
+  checked <- eligible & observed_valid
+  
+  recode_result <- data.frame(
+    recode = unname(columns[variable]),
+    n_expected = sum(eligible),
+    n_checked = sum(checked),
+    n_mismatch = sum(raw[[variable]][checked] != expected[checked]),
+    n_missing_when_expected = sum(eligible & is.na(raw[[variable]])),
+    n_invalid_when_expected = sum(
+      eligible & !is.na(raw[[variable]]) & !observed_valid
+    ),
+    n_recorded_in_IFG = sum(
+      diabetes_codes %in% "1" & !is.na(raw[[variable]])
     )
-    
-    summary_row <- data.frame(
-      grouping = grouping,
-      group = group_name,
-      n_records = sum(selected_rows),
-      n_t2d = type2_count,
-      n_classified_non_type1 = known_count,
-      n_type1_excluded = type1_count,
-      n_other_unresolved = unresolved_count,
-      percent_t2d_among_classified_non_type1 = safe_percent(type2_count, known_count),
-      percent_recorded_t2d_of_all_records = safe_percent(type2_count, sum(selected_rows))
-    )
-    t2d_summary <- rbind(t2d_summary, summary_row)
-  }
+  )
+  
+  recode_checks <- rbind(recode_checks, recode_result)
 }
 
-concordance <- data.frame()
+medication_crosstabs <- data.frame()
+
 medication_variables <- c(
-  "Self_Reported_Diabetes",
-  "Diabetes_Meds_History",
-  "Diabetes_Meds_Assay",
-  "Insulin_Use",
-  "Oral_Drug_Use"
+  "Reported_Since_Last_Visit",
+  "Reported_Medication",
+  "Reported_Medication_Type",
+  "Phlebotomy_Diabetes_Medication",
+  "Insulin_Medication",
+  "Biguanide_Medication"
 )
 
 for (variable in medication_variables) {
-  counts <- table(
-    algorithm_status = data$Diabetes_Status,
-    response = data[[variable]]
+  medication_table <- as.data.frame(
+    table(
+      diabetes_status = data$Diabetes_Status,
+      response = data[[variable]]
+    ),
+    stringsAsFactors = FALSE
   )
-  frequency_table <- as.data.frame(counts, stringsAsFactors = FALSE)
-  frequency_table$variable <- variable
-  names(frequency_table)[3] <- "n"
-  concordance <- rbind(concordance, frequency_table)
+  
+  names(medication_table)[3] <- "n"
+  medication_table$variable <- variable
+  
+  group_totals <- ave(
+    medication_table$n,
+    medication_table$diabetes_status,
+    FUN = sum
+  )
+  
+  medication_table$percent_within_status <- safe_percent(
+    medication_table$n,
+    group_totals
+  )
+  
+  medication_crosstabs <- rbind(medication_crosstabs, medication_table)
 }
 
-status_type_counts <- table(
-  algorithm_status = data$Diabetes_Status,
-  recorded_type = data$Diabetes_Type
-)
-status_type <- as.data.frame(status_type_counts)
-
 supplemental_tables <- list(
-  "09_type2_frequency.csv" = t2d_summary,
-  "09_status_type.csv" = status_type,
-  "09_medication_crosstabs.csv" = concordance,
+  "09_recode_consistency.csv" = recode_checks,
+  "09_medication_crosstabs.csv" = medication_crosstabs,
   "09_dataset_overview.csv" = dataset_overview,
   "09_quality_details.csv" = quality_details
 )
@@ -684,33 +712,28 @@ variable_labels <- c(
   ID = "Participant ID",
   Sex = "Sex",
   Race = "Race/ethnicity",
-  Site = "Study site",
   Age = "Age",
   Diabetes_Status = "Diabetes classification",
-  Diabetes_Type = "Recorded diabetes type",
-  Self_Reported_Diabetes = "Self-reported diabetes",
-  Diabetes_Meds_History = "Self-reported diabetes medication",
-  Medication_Type_History = "Diabetes medication type",
-  Pregnancy_Only_Diabetes = "Pregnancy-only diabetes",
-  Diabetes_Meds_Assay = "Diabetes medication at blood draw",
-  Insulin_Use = "Insulin medication",
-  Oral_Drug_Use = "Oral diabetes medication",
-  Smoking = "Smoking status",
+  Diabetes_Binary = "Diabetes classification (binary)",
+  Diabetes_Without_IFG = "Diabetes classification (excluding IFG)",
   BMI = "BMI",
   Waist = "Waist circumference",
-  SBP = "Systolic BP",
-  DBP = "Diastolic BP",
-  Glucose = "Calibrated fasting glucose",
+  Glucose = "Fasting glucose",
+  HbA1c = "HbA1c",
   Insulin = "Insulin",
-  HOMA_IR = "HOMA-IR",
-  Insulin_Missing_Flag = "Insulin below-limit flag",
   Triglycerides = "Triglycerides",
   HDL = "HDL cholesterol",
-  LDL = "LDL cholesterol",
-  Cholesterol = "Total cholesterol",
-  Creatinine = "Creatinine",
-  eGFR = "eGFR",
+  SBP = "Systolic BP",
+  DBP = "Diastolic BP",
   UACR = "UACR",
+  Reported_Since_Last_Visit = "Diabetes since last visit",
+  Reported_Medication = "Self-reported diabetes medication",
+  Reported_Medication_Type = "Diabetes medication type",
+  Phlebotomy_Diabetes_Medication = "Diabetes medication at blood draw",
+  Insulin_Medication = "Insulin medication",
+  Biguanide_Medication = "Biguanide medication",
+  Smoking = "Smoking status",
+  Physical_Activity = "Moderate/vigorous physical activity",
   Age_Group = "Age group"
 )
 
@@ -720,14 +743,12 @@ axis_labels["BMI"] <- "BMI (kg/m^2)"
 axis_labels["Waist"] <- "Waist circumference (cm)"
 axis_labels["SBP"] <- "Systolic BP (mmHg)"
 axis_labels["DBP"] <- "Diastolic BP (mmHg)"
+axis_labels["Glucose"] <- "Fasting glucose (mg/dL)"
 axis_labels["Insulin"] <- "Insulin (mU/L)"
 axis_labels["Triglycerides"] <- "Triglycerides (mg/dL)"
 axis_labels["HDL"] <- "HDL cholesterol (mg/dL)"
-axis_labels["LDL"] <- "LDL cholesterol (mg/dL)"
-axis_labels["Cholesterol"] <- "Total cholesterol (mg/dL)"
-axis_labels["Creatinine"] <- "Creatinine (mg/dL)"
-axis_labels["eGFR"] <- "eGFR (mL/min/1.73 m^2)"
 axis_labels["UACR"] <- "UACR (mg/g)"
+axis_labels["Physical_Activity"] <- "Moderate/vigorous physical activity (MET-min/week)"
 
 outcome_labels <- c(Diabetes_Status = "Diabetes")
 
@@ -1068,4 +1089,3 @@ grouped_plot <- ggplot(
   )
 
 save_plot(grouped_plot, "08_grouped_correlations.png", width = 13, height = 9)
-

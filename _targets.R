@@ -1,90 +1,36 @@
-# Created by use_targets().
-# Follow the comments below to fill in this target script.
-# Then follow the manual to check and run the pipeline:
-#   https://books.ropensci.org/targets/walkthrough.html#inspect-the-pipeline
+# targets pipeline for the clinical outcome tables and the T2D omics selection
+# (same definitions as scripts/1_metadata/*.R). Run from the project folder: targets::tar_make()
+# Definitions: scripts/1_metadata/README.md
 
-# Load packages required to define the pipeline:
 library(targets)
-# library(tarchetypes) # Load other packages as needed.
 
-# Set target options:
-tar_option_set(
-  packages = c("tibble", 'readr', 'readxl', 'dplyr') # Packages that your targets need for their tasks.
-  # format = "qs", # Optionally set the default storage format. qs is fast.
-  #
-  # Pipelines that take a long time to run may benefit from
-  # optional distributed computing. To use this capability
-  # in tar_make(), supply a {crew} controller
-  # as discussed at https://books.ropensci.org/targets/crew.html.
-  # Choose a controller that suits your needs. For example, the following
-  # sets a controller that scales up to a maximum of two workers
-  # which run as local R processes. Each worker launches when there is work
-  # to do and exits if 60 seconds pass with no tasks to run.
-  #
-  #   controller = crew::crew_controller_local(workers = 2, seconds_idle = 60)
-  #
-  # Alternatively, if you want workers to run on a high-performance computing
-  # cluster, select a controller from the {crew.cluster} package.
-  # For the cloud, see plugin packages like {crew.aws.batch}.
-  # The following example is a controller for Sun Grid Engine (SGE).
-  #
-  #   controller = crew.cluster::crew_controller_sge(
-  #     # Number of workers that the pipeline can scale up to:
-  #     workers = 10,
-  #     # It is recommended to set an idle time so workers can shut themselves
-  #     # down if they are not running tasks.
-  #     seconds_idle = 120,
-  #     # Many clusters install R as an environment module, and you can load it
-  #     # with the script_lines argument. To select a specific verison of R,
-  #     # you may need to include a version string, e.g. "module load R/4.3.2".
-  #     # Check with your system administrator if you are unsure.
-  #     script_lines = "module load R"
-  #   )
-  #
-  # Set other options as needed.
-)
+tar_option_set(packages = c("readr", "dplyr", "data.table"))
+tar_source(c("scripts/1_metadata/MESA_Metadata_Functions.R", "scripts/1_metadata/MESA_Omics_Functions.R"))
 
-# Run the R scripts in the R/ folder with your custom functions:
-tar_source("MESA_Metadata_Functions.R")
-# tar_source("other_functions.R") # Source other scripts as needed.
-
-# Replace the target list below with your own:
 list(
-  
-  # Exam 1
-  tar_target(exam1_file, "./Datasets/SHARe_MesaExam1Main_DS.txt", format = "file"),
-  tar_target(exam1_dd, "./Datasets/SHARe_MesaExam1Main_DD.xlsx", format = "file"),
-  tar_target(exam1_outcomes,
-             process_mesa_exam(exam1_file, exam1_dd, exam1_columns())),
-  tar_target(exam1_csv,
-             write_outcomes(exam1_outcomes, "./Exam_1_Patient_Outcomes.csv"),
+  # raw MESA files (tracked so a new download reruns everything)
+  tar_target(exam1_file, share_path("data", "Exam1Main"), format = "file"),
+  tar_target(exam5_file, share_path("data", "Exam5Main"), format = "file"),
+  tar_target(exam6_file, share_path("data", "Exam6Main"), format = "file"),
+  tar_target(events_file, share_path("data", "EventsThruYear2022"), format = "file"),
+  tar_target(olink_file, find_one("data/Proteomics_Olink_3K_SIDNO_All_20251210", "Protein_Clean.*\\.csv$"), format = "file"),
+  tar_target(metab_files, unlist(lapply(OMICS_EXAMS, function(e) sapply(METAB_METHODS, function(m)
+    list.files(metab_dir("data", m, e), full.names = TRUE)))), format = "file"),
+  tar_target(selected_files, c("data/selected_proteins.csv", "data/selected_metabolites.csv"), format = "file"),
+
+  # everyone
+  tar_target(outcomes, {
+    c(exam1_file, exam5_file, exam6_file, events_file)   # dependencies
+    build_all_outcomes("data")
+  }),
+  tar_target(outcome_csvs, write_outcomes(outcomes, "output/patient_outcomes"), format = "file"),
+
+  # T2D at each exam with a sample at that exam
+  tar_target(selection, {
+    c(olink_file, metab_files, selected_files)          # dependencies
+    select_t2d_with_samples("data", outcomes)
+  }),
+  tar_target(outcome_csvs_t2d, write_outcomes(selection$outcomes, "output/patient_outcomes", suffix = "_T2D_Only"),
              format = "file"),
-  
-  # Exam 5
-  tar_target(exam5_file, "./Datasets/SHARe_MesaExam5Main_DS.txt", format = "file"),
-  tar_target(exam5_dd, "./Datasets/SHARe_MesaExam5Main_DD.xlsx", format = "file"),
-  tar_target(exam5_outcomes,
-             process_mesa_exam(exam5_file, exam5_dd, exam5_columns(), key_col = "DS")),
-  tar_target(exam5_csv,
-             write_outcomes(exam5_outcomes, "./Exam_5_Patient_Outcomes.csv"),
-             format = "file"),
-  
-  # Exam 6
-  tar_target(exam6_file, "./Datasets/SHARe_MesaExam6Main_DS.txt", format = "file"),
-  tar_target(exam6_dd, "./Datasets/SHARe_MesaExam6Main_DD.xls", format = "file"),
-  tar_target(exam6_outcomes,
-             process_mesa_exam(exam6_file, exam6_dd, exam6_columns())),
-  tar_target(exam6_csv,
-             write_outcomes(exam6_outcomes, "./Exam_6_Patient_Outcomes.csv"),
-             format = "file"),
-  
-  # Other (events through 2022)
-  tar_target(events_file, "./Datasets/SHARe_MesaEventsThruYear2022_DS.txt", format = "file"),
-  tar_target(events_dd, "./Datasets/SHARe_MesaEventsThruYear2022_DD.xlsx", format = "file"),
-  tar_target(events_outcomes,
-             process_mesa_exam(events_file, events_dd, events_columns())),
-  tar_target(events_csv,
-             write_outcomes(events_outcomes, "./Thru_Year_2022_Patient_Outcomes.csv"),
-             format = "file")
-  
+  tar_target(filtered_csvs, write_filtered(selection, "data/filtered"), format = "file")
 )

@@ -1,7 +1,7 @@
 # Runs the whole multi-omics EDA in order and joins the section summaries into one file.
 #
-# usage: Rscript eda/omics_eda/run_all.R <project folder> <output folder>
-#        e.g. Rscript eda/omics_eda/run_all.R . eda/output
+# usage: Rscript scripts/3_omics_eda/run_all.R <data folder> <output folder>
+#        e.g. Rscript scripts/3_omics_eda/run_all.R data output/omics_eda
 
 here <- local({ f <- grep("^--file=", commandArgs(), value = TRUE); if (length(f)) dirname(sub("^--file=", "", f[1])) else "." })
 source(file.path(here, "load.R"))                      # setup + data + molecule sets (writes summary/0_overview.txt)
