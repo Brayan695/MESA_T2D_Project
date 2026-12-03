@@ -15,7 +15,7 @@ data/
 *.mzML
 *.raw
 
-# Outputs (regenerate with run_all.R)
+# Outputs (regenerate with: Rscript run_all.R)
 **/results/
 **/results_SNF/
 *.pdf
@@ -25,3 +25,8 @@ data/
 .Rhistory
 .Rproj.user/
 .DS_Store
+
+# Archived material not used by the report (kept locally, not in git)
+_archive/
+.RData
+*.previous.csv
