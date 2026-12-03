@@ -60,9 +60,7 @@ R with `data.table`, `ggplot2`, `patchwork`, `parallel`. Input files: see "Data"
     step1_summary.txt          population counts, fits, top 20 lists, BCAA check, selected proteins by panel
     sessionInfo.txt            R and package versions of the run
 
-`output/molecule_selection_reference/` holds the run used for the report (R 4.6.1, made in the earlier standalone
-`MESA_molecule_selection` folder with the same model code). A rerun writes to `output/molecule_selection/` and should
-give the same tables and figures (only the timings in the summary change), so the two can be compared directly.
+A rerun gives the same tables and figures as the run used for the report; only the timings in the summary change.
 
 The MESA input files are under the data use agreement. Pass them on only to people covered by it.
 

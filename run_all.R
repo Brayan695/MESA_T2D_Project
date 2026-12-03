@@ -5,11 +5,16 @@
 # Each step runs in its own R process and the run stops at the first step that fails.
 
 checks <- "--checks" %in% commandArgs(trailingOnly = TRUE)
+# Where the MESA files are (see README, "Getting the data"). Set MESA_DATA_DIR to keep them outside the project folder.
+data_dir <- Sys.getenv("MESA_DATA_DIR", "data")
+if (!dir.exists(data_dir)) stop("MESA data folder not found: ", normalizePath(data_dir, mustWork = FALSE),
+                                ". Put the MESA files there or set MESA_DATA_DIR; see README.md, 'Getting the data'.")
+Sys.setenv(MESA_DATA_DIR = data_dir)   # every step reads the same folder
 rscript <- file.path(R.home("bin"), "Rscript")
 
 steps <- list(
-  list("0  omics data checks (optional)", "scripts/0_omics_data_checks/run_all.R", c("data", "output/omics_data_checks")),
-  list("1  molecule selection (pooled logistic regression)", "scripts/1_molecule_selection/run_all.R", c("data", "output/molecule_selection")),
+  list("0  omics data checks (optional)", "scripts/0_omics_data_checks/run_all.R", c(shQuote(data_dir), "output/omics_data_checks")),
+  list("1  molecule selection (pooled logistic regression)", "scripts/1_molecule_selection/run_all.R", c(shQuote(data_dir), "output/molecule_selection")),
   list("2  T2D cohort: outcome tables and selected molecules per exam", "scripts/2_t2d_cohort/build_t2d_cohort.R", character()),
   list("3a supervised PCA (54 models)", "scripts/3_supervised_pca/run_supervised_pca.R", character()),
   list("3b model summary (Table 7, Figure 3)", "scripts/3_supervised_pca/summarize_models.R", character())

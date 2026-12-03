@@ -14,8 +14,8 @@ suppressPackageStartupMessages({
 })
 
 args <- commandArgs(trailingOnly = TRUE)
-# defaults (project folder as working directory, e.g. via MESA_T2D_Project.Rproj): data/ and output/molecule_selection/
-root <- if (length(args) >= 1) args[1] else "data"
+# defaults (project folder as working directory, e.g. via MESA_T2D_Project.Rproj): $MESA_DATA_DIR or data/ and output/molecule_selection/
+root <- if (length(args) >= 1) args[1] else Sys.getenv("MESA_DATA_DIR", "data")
 out <- if (length(args) >= 2) args[2] else "output/molecule_selection"
 options(width = 200)   # so the tables in the summary files are not wrapped
 in_root <- function(...) {   # data file or folder: nested (root/<package>/<file>) or flat (root/<file>)

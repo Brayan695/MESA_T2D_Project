@@ -41,8 +41,8 @@ omics = c(Proteomics = "proteins",             # label = file prefix
           Metabolomics = "metabolites")
 
 # Paths are relative to the project folder (run from there, or open MESA_T2D_Project.Rproj)
-data_dir    = file.path("data", "filtered")                  # written by scripts/2_t2d_cohort/build_t2d_cohort.R
-outcome_dir = file.path("output", "patient_outcomes")        # written by scripts/2_t2d_cohort/build_t2d_cohort.R
+data_dir    = file.path(Sys.getenv("MESA_DATA_DIR", "data"), "filtered")                     # written by step 2
+outcome_dir = Sys.getenv("MESA_OUTCOMES_DIR", file.path("output", "patient_outcomes"))   # written by step 2
 results_dir = file.path("output", "supervised_pca")
 
 # File name patterns (%s = omic prefix, %d = exam number)

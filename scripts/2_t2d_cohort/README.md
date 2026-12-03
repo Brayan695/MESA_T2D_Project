@@ -1,7 +1,8 @@
 # Clinical outcome tables and T2D omics selection
 
 Run from the project folder, after Step 1 (`scripts/1_molecule_selection`) has written `data/selected_proteins.csv`
-and `data/selected_metabolites.csv`:
+and `data/selected_metabolites.csv`. Here `data/` means the MESA data folder: `data/` in the project, or
+`$MESA_DATA_DIR` if set (see "Getting the data" in the top-level README.md):
 
 ```bash
 Rscript scripts/2_t2d_cohort/build_t2d_cohort.R
