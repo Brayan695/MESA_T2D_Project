@@ -1,3 +1,5 @@
+# Clinical events through 2022
+
 library(ggplot2)
 
 safe_percent <- function(count, denominator) {
