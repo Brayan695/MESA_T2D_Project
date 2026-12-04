@@ -1,3 +1,5 @@
+# Exam 1 clinical EDA
+
 library(ggplot2)
 
 safe_percent <- function(count, denominator) {
